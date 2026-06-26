@@ -472,7 +472,7 @@
 <!-- section nav -->
 <div class="section-nav"><div class="wrap" id="secnav">
   <a href="#top" class="active">Overview</a>
-  <a href="#why">Why Orca</a>
+  <a href="#why">Why Virtual Registry</a>
   <a href="#architecture">Architecture</a>
   <a href="#capabilities">Capabilities</a>
   <a href="#use-cases">Use cases</a>
@@ -561,9 +561,9 @@
 <!-- WHY ORCA -->
 <section class="dark" id="why"><div class="wrap">
   <div class="sec-head" style="margin-bottom:26px">
-    <span class="eyebrow lime">Why Orca</span>
+    <span class="eyebrow lime">Why Virtual Registry</span>
     <h2>Vendor-neutral performance, control, and resilience.</h2>
-    <p class="lead">The usual answer to artifact pressure is to scale the infrastructure underneath it: bigger Artifactory or Nexus, more backend, more egress, higher upstream bills every year. Orca takes a different position. It sits in front of the registries you already run as a single, vendor-neutral access layer, so performance scales without the systems behind it, and control and resilience stay with you, not your repository vendor.</p>
+    <p class="lead">The usual answer to artifact pressure is to scale the infrastructure underneath it: bigger Artifactory or Nexus, more backend, more egress, higher upstream bills every year. Virtual Registry takes a different position. It sits in front of the registries you already run as a single, vendor-neutral access layer, so performance scales without the systems behind it, and control and resilience stay with you, not your repository vendor.</p>
   </div>
 
   <div class="subhead"><h3>The difference is where the work happens.</h3></div>
@@ -605,7 +605,7 @@
 <section id="architecture"><div class="wrap">
   <div class="sec-head" style="margin-bottom:18px">
     <span class="eyebrow">Architecture</span>
-    <h2>Where Orca sits in your stack</h2>
+    <h2>Where Virtual Registry sits in your stack</h2>
     <p class="lead">One acceleration layer between every registry you pull from and everything that pulls from it: CI, CD, and developers.</p>
   </div>
   <div class="arch-wrap"><svg viewBox="0 0 1040 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sources flow through Varnish Virtual Registry to consumers"><style>.t{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}.s{font-family:var(--sans);font-size:11.5px;fill:var(--body)}.z{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;fill:var(--blue-eyebrow)}.vt{font-family:var(--sans);font-size:16px;font-weight:600;fill:#fff}.vs{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;fill:var(--lime)}.vf{font-family:var(--sans);font-size:13px;fill:rgba(255,255,255,.92)}</style><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="var(--blue-eyebrow)" opacity="0.55"/></marker></defs><text x="148.0" y="24" text-anchor="middle" class="z">SOURCES</text><text x="520.0" y="24" text-anchor="middle" class="z">ACCELERATION LAYER</text><text x="892.0" y="24" text-anchor="middle" class="z">CONSUMERS</text><path d="M272 103.0 C 317 103.0, 355 150, 396 150" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M272 239.0 C 317 239.0, 355 239, 396 239" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M272 375.0 C 317 375.0, 355 328, 396 328" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 150 C 685 150, 723 103.0, 764 103.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 239 C 685 239, 723 239.0, 764 239.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 328 C 685 328, 723 375.0, 764 375.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><rect x="24" y="44" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,66) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z M3.3 7 12 12l8.7-5 M12 22V12"/></g><text x="70" y="79" class="t">Public registries</text><text x="44" y="106" class="s">Docker · npm · PyPI</text><text x="44" y="125" class="s">Go · Maven · Cargo</text><rect x="24" y="180" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,202) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z M8 9V6a4 4 0 0 1 8 0v3"/></g><text x="70" y="215" class="t">Private repositories</text><text x="44" y="242" class="s">JFrog · Sonatype Nexus</text><text x="44" y="261" class="s">Cloudsmith · Harbor</text><rect x="24" y="316" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,338) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12 M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M15 9a9 9 0 0 1-9 9"/></g><text x="70" y="351" class="t">Source code</text><text x="44" y="378" class="s">GitHub · GitLab</text><rect x="768" y="44" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,66) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M9 9h6v6H9z M9 2v2 M15 2v2 M9 20v2 M15 20v2 M20 9h2 M20 14h2 M2 9h2 M2 14h2"/></g><text x="814" y="79" class="t">CI workers</text><text x="788" y="106" class="s">GitHub Actions · GitLab CI</text><text x="788" y="125" class="s">CircleCI</text><rect x="768" y="180" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,202) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3 M7 8l5-5 5 5 M5 21h14"/></g><text x="814" y="215" class="t">CD workers</text><text x="788" y="242" class="s">Argo CD · Flux CD</text><text x="788" y="261" class="s">Octopus Deploy</text><rect x="768" y="316" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,338) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21a7 7 0 0 0-14 0 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></g><text x="814" y="351" class="t">Developers</text><text x="788" y="378" class="s">Local builds and IDEs</text><rect x="400" y="44" width="240" height="390" rx="16" fill="var(--navy)"/><rect x="400" y="44" width="240" height="4" rx="2" fill="var(--lime)"/><circle cx="520.0" cy="92" r="17" fill="var(--lime)"/><circle cx="513.0" cy="96" r="2.5" fill="var(--navy)"/><circle cx="520.0" cy="92" r="2.5" fill="var(--navy)"/><circle cx="527.0" cy="88" r="2.5" fill="var(--navy)"/><text x="520.0" y="138" text-anchor="middle" class="vt">Varnish Virtual</text><text x="520.0" y="158" text-anchor="middle" class="vt">Registry</text><text x="520.0" y="180" text-anchor="middle" class="vs">ONE CACHE FOR EVERY REGISTRY</text><line x1="424" y1="198" x2="616" y2="198" stroke="rgba(255,255,255,.16)"/><g transform="translate(426,214) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></g><text x="454" y="228" class="vf">Accelerate access</text><g transform="translate(426,258) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12 M13 5l3 3-3 3 M20 16H8 M11 13l-3 3 3 3"/></g><text x="454" y="272" class="vf">Route intelligently</text><g transform="translate(426,302) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4"/></g><text x="454" y="316" class="vf">Preserve authentication</text><g transform="translate(426,346) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.4A7 7 0 1 0 4 15.5"/></g><text x="454" y="360" class="vf">Serve during outages</text></svg></div>
@@ -632,13 +632,13 @@
   <div class="how-grid" style="align-items:center;margin-bottom:6px">
     <div class="terminal">
       <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">usage — bash</span></div>
-<pre><span class="c"># Pull a Docker image through Orca</span>
+<pre><span class="c"># Pull a Docker image through Virtual Registry</span>
 $ docker pull docker.localhost/library/ubuntu
 
-<span class="c"># Install an npm package through Orca</span>
+<span class="c"># Install an npm package through Virtual Registry</span>
 $ npm install express --registry=http://npmjs.localhost
 
-<span class="c"># Resolve Go modules through Orca</span>
+<span class="c"># Resolve Go modules through Virtual Registry</span>
 $ GOPROXY=http://go.localhost go mod tidy
 
 <span class="g">cache HIT</span>   library/ubuntu        served from cache
@@ -647,7 +647,7 @@ backend     origin requests       offloaded</pre>
     </div>
     <div class="how-intro">
       <h3>A single cache in front of every registry</h3>
-      <p>Point your package managers and clients at an Orca endpoint and it does the rest: a cache lookup, a single upstream fetch, and repeated pulls served without touching the origin.</p>
+      <p>Point your package managers and clients at a Virtual Registry endpoint and it does the rest: a cache lookup, a single upstream fetch, and repeated pulls served without touching the origin.</p>
     </div>
   </div>
 
@@ -708,7 +708,7 @@ remotes routed by <span class="g">declarative rules</span>
   <div class="sec-head">
     <span class="eyebrow">Use cases</span>
     <h2>Where Virtual Registry pays off</h2>
-    <p class="lead">Reach for Orca wherever repeated artifact traffic is slowing builds, loading origins, or running up cost across distributed software delivery.</p>
+    <p class="lead">Reach for Virtual Registry wherever repeated artifact traffic is slowing builds, loading origins, or running up cost across distributed software delivery.</p>
   </div>
   <div class="cards-6">
     <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></div><h3>Accelerate CI/CD dependency fetches</h3><p>Serve packages, containers, and modules from cache so runners stop waiting on upstream registries.</p></div>
@@ -725,7 +725,7 @@ remotes routed by <span class="g">declarative rules</span>
   <div class="sec-head center">
     <span class="eyebrow lime">Results</span>
     <h2>Proven in production</h2>
-    <p class="lead">Across distributed CI/CD, multi-region build infrastructure, and compute-heavy environments, teams use Orca to cut backend load and cost while builds get faster and more reliable.</p>
+    <p class="lead">Across distributed CI/CD, multi-region build infrastructure, and compute-heavy environments, teams use Virtual Registry to cut backend load and cost while builds get faster and more reliable.</p>
   </div>
   <div class="stats">
     <div class="stat"><div class="v">90%+</div><div class="l">Reduced backend repo traffic</div></div>
@@ -744,7 +744,7 @@ remotes routed by <span class="g">declarative rules</span>
   <div class="sec-head">
     <span class="eyebrow">Get started</span>
     <h2>Start your free trial in minutes</h2>
-    <p class="lead">Get full Orca Premium free for 30 days. Request your license, install Orca on your platform, point a client at it, and follow a tutorial to see the acceleration on your own traffic.</p>
+    <p class="lead">Get full Virtual Registry Premium free for 30 days. Request your license, install Virtual Registry on your platform, point a client at it, and follow a tutorial to see the acceleration on your own traffic.</p>
   </div>
 
   <div class="stepper">
@@ -758,7 +758,7 @@ remotes routed by <span class="g">declarative rules</span>
 
     <div class="step-panel active" id="gs1">
       <h3>Request your trial</h3>
-      <p>Enter your details and your 30-day Orca Premium license file arrives in your inbox. No sales call required.</p>
+      <p>Enter your details and your 30-day Virtual Registry Premium license file arrives in your inbox. No sales call required.</p>
       <form class="trial-form" onsubmit="return false">
         <div class="fields">
           <div>
@@ -791,8 +791,8 @@ remotes routed by <span class="g">declarative rules</span>
     </div>
 
     <div class="step-panel" id="gs2">
-      <h3>Install Orca</h3>
-      <p>Deploy Orca on the platform that fits your environment. Choose your installation method:</p>
+      <h3>Install Virtual Registry</h3>
+      <p>Deploy Virtual Registry on the platform that fits your environment. Choose your installation method:</p>
       <div class="tabs" data-tabs="install">
         <button class="tab active" data-t="d-docker">Docker</button>
         <button class="tab" data-t="d-k8s">Kubernetes (Helm)</button>
@@ -813,7 +813,7 @@ remotes routed by <span class="g">declarative rules</span>
         <div class="codeblock"><span class="c"># values.yaml</span><br>orca:<br>&nbsp;&nbsp;varnish:<br>&nbsp;&nbsp;&nbsp;&nbsp;http:<br>&nbsp;&nbsp;&nbsp;&nbsp;- port: 80<br>&nbsp;&nbsp;virtual_registry:<br>&nbsp;&nbsp;&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;&nbsp;&nbsp;- name: dockerhub<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://docker.io<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://mirror.gcr.io<br>&nbsp;&nbsp;&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br><span class="c">&nbsp;&nbsp;&nbsp;&nbsp;# quay, ghcr, k8s, go, github, gitlab, …</span></div>
         <p class="cmd-label">Install the Helm chart:</p>
         <div class="codeblock">helm install varnish-orca -f values.yaml oci://docker.io/varnish/orca-chart</div>
-        <p class="cmd-label">Get the address of the Orca service:</p>
+        <p class="cmd-label">Get the address of the Virtual Registry service:</p>
         <div class="codeblock">kubectl get svc varnish-orca-orca-chart</div>
         <p class="tab-ref"><a href="https://hub.docker.com/r/varnish/orca-chart" target="_blank" rel="noopener">orca-chart on Docker Hub ↗</a><a href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Documentation ↗</a></p>
       </div>
@@ -841,20 +841,20 @@ remotes routed by <span class="g">declarative rules</span>
 
     <div class="step-panel" id="gs3">
       <h3>Configure and add your license</h3>
-      <p>Define the registries Orca should accelerate, and point Orca at the license file from your trial email to unlock Premium.</p>
+      <p>Define the registries to accelerate, and point Virtual Registry at the license file from your trial email to unlock Premium.</p>
       <div class="codeblock"><span class="c"># config.yaml</span><br>varnish:<br>&nbsp;&nbsp;http:<br>&nbsp;&nbsp;- port: 80<br><span class="g">license:</span><br>&nbsp;&nbsp;<span class="g">file: /app/license.lic</span><br>virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: dockerhub<br>&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://docker.io<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://mirror.gcr.io<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br>&nbsp;&nbsp;- name: go<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://proxy.golang.org</div>
       <p style="font-size:13px;margin-top:12px;margin-bottom:0">On Docker, mount the license file into the container. On Kubernetes, load it as a secret and reference it in <span class="mono">values.yaml</span>. On Linux, place it at <span class="mono">/etc/varnish-supervisor/license.lic</span> and add the <span class="mono">license</span> section to <span class="mono">default.yaml</span>. <a href="https://www.varnish-software.com/orca/docs/tutorials/license/" target="_blank" rel="noopener">License setup guide ↗</a></p>
     </div>
 
     <div class="step-panel" id="gs4">
-      <h3>Point your clients at Orca</h3>
-      <p>Pull through Orca with the tools you already use, no pipeline changes required. These examples assume <span class="mono">*.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Orca which registry to proxy.</p>
+      <h3>Point your clients at Virtual Registry</h3>
+      <p>Pull through Virtual Registry with the tools you already use, no pipeline changes required. These examples assume <span class="mono">*.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Virtual Registry which registry to proxy.</p>
       <div class="codeblock"><span class="c"># Docker images</span><br>docker pull docker.localhost/library/ubuntu<br><br><span class="c"># npm packages</span><br>npm install express --registry=http://npmjs.localhost<br><br><span class="c"># Go modules</span><br>GOPROXY=http://go.localhost go mod tidy<br><br><span class="c"># Helm charts (OCI)</span><br>helm pull oci://ghcr.localhost/prometheus-community/charts/prometheus --plain-http</div>
     </div>
 
     <div class="step-panel" id="gs5">
       <h3>Follow a tutorial and go deeper</h3>
-      <p>Step-by-step guides for configuring your clients and getting the most out of Orca.</p>
+      <p>Step-by-step guides for configuring your clients and getting the most out of Virtual Registry.</p>
       <div class="tut-links">
         <a href="https://www.varnish-software.com/orca/docs/tutorials/#jfrog-artifactory" target="_blank" rel="noopener">JFrog Artifactory ↗</a>
         <a href="https://www.varnish-software.com/orca/docs/tutorials/docker-cache/" target="_blank" rel="noopener">Docker cache ↗</a>
@@ -876,7 +876,7 @@ remotes routed by <span class="g">declarative rules</span>
     <div>
       <span class="eyebrow" style="color:var(--lime-deep);margin-bottom:10px">Your 30-day trial</span>
       <h3>Full Premium, then limited mode</h3>
-      <p style="font-size:14.5px;margin:8px 0 0">Your trial unlocks full Orca Premium. After 30 days, Orca keeps running in limited mode with public registry caching, in-memory cache, end-to-end TLS, and OpenTelemetry metrics.</p>
+      <p style="font-size:14.5px;margin:8px 0 0">Your trial unlocks full Virtual Registry Premium. After 30 days, it keeps running in limited mode with public registry caching, in-memory cache, end-to-end TLS, and OpenTelemetry metrics.</p>
     </div>
     <ul class="incl">
       <li><span class="ck">✓</span> Public and private registry caching, access controls preserved</li>
@@ -909,7 +909,7 @@ remotes routed by <span class="g">declarative rules</span>
   <div class="sec-head">
     <span class="eyebrow">Specifications</span>
     <h2>Ecosystem and deployment support</h2>
-    <p class="lead">Orca supports a broad range of artifact types and sources, and deploys wherever your artifact traffic flows.</p>
+    <p class="lead">Virtual Registry supports a broad range of artifact types and sources, and deploys wherever your artifact traffic flows.</p>
   </div>
   <div class="spec-block">
     <div class="spec-row">
@@ -943,8 +943,8 @@ remotes routed by <span class="g">declarative rules</span>
     <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg></div><h3>Tutorials</h3><p>Step-by-step guides for accelerating Docker, npm, Go, Helm, and more.</p><a class="lk" href="#">View tutorials ↗</a></div>
     <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></div><h3>Configuration reference</h3><p>Full reference for registries, remotes, routes, and runtime options.</p><a class="lk" href="#">Open reference ↗</a></div>
     <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg></div><h3>GitHub</h3><p>Source, sample configuration, and integration examples.</p><a class="lk" href="#">View on GitHub ↗</a></div>
-    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M10.23 13.77 5 19" /><path d="M9.5 12H2" /><path d="M10.23 10.23 5 5" /><circle cx="12" cy="12" r="2.5" /></svg></div><h3>Helm chart</h3><p>Deploy and configure Orca on Kubernetes.</p><a class="lk" href="#">View chart ↗</a></div>
-    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div><h3>Observability docs</h3><p>Wire Orca's OpenTelemetry output into your existing pipelines.</p><a class="lk" href="#">View observability docs ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M10.23 13.77 5 19" /><path d="M9.5 12H2" /><path d="M10.23 10.23 5 5" /><circle cx="12" cy="12" r="2.5" /></svg></div><h3>Helm chart</h3><p>Deploy and configure Virtual Registry on Kubernetes.</p><a class="lk" href="#">View chart ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div><h3>Observability docs</h3><p>Wire Virtual Registry's OpenTelemetry output into your existing pipelines.</p><a class="lk" href="#">View observability docs ↗</a></div>
   </div>
   <p class="res-changelog">See every release in the <a href="https://www.varnish-software.com/orca/docs/changelog/" target="_blank" rel="noopener">changelog ↗</a></p>
 </div></section>
@@ -969,7 +969,7 @@ remotes routed by <span class="g">declarative rules</span>
 <!-- FINAL CTA -->
 <section class="final"><div class="wrap">
   <h2>Start accelerating your artifact delivery</h2>
-  <p>Get full Orca Premium free for 30 days. Enter your email, get your license key, deploy in minutes, and follow a tutorial to see the acceleration on your own traffic. No pipeline changes, no sales calls. Your trial unlocks Varnish Artifact Firewall too.</p>
+  <p>Get full Virtual Registry Premium free for 30 days. Enter your email, get your license key, deploy in minutes, and follow a tutorial to see the acceleration on your own traffic. No pipeline changes, no sales calls. Your trial unlocks Varnish Artifact Firewall too.</p>
   <div class="btn-row">
     <a class="btn btn-lime" href="#">Start your free trial</a>
     <a class="btn btn-ghost" href="#">View tutorials</a>
