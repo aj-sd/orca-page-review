@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Primary meta — CONFIRM canonical URL + a 1200x630 og:image before publish -->
+<title>Varnish Virtual Registry (Orca): faster builds, lower cost</title>
+<meta name="description" content="Varnish Virtual Registry (Orca) is a vendor-neutral caching layer that accelerates Docker, npm, Helm, Go, and more, cutting build times and registry cost.">
+<link rel="canonical" href="https://www.varnish-software.com/orca/">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B142E">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Varnish Orca">
+<meta property="og:title" content="Varnish Virtual Registry (Orca): faster builds, lower cost">
+<meta property="og:description" content="A vendor-neutral caching layer that accelerates Docker, npm, Helm, Go, and more, cutting build times and registry cost.">
+<meta property="og:url" content="https://www.varnish-software.com/orca/">
+<meta property="og:image" content="https://www.varnish-software.com/orca/images/varnish-orca.svg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@varnishsoftware">
+<meta name="twitter:title" content="Varnish Virtual Registry (Orca): faster builds, lower cost">
+<meta name="twitter:description" content="A vendor-neutral caching layer that accelerates Docker, npm, Helm, Go, and more, cutting build times and registry cost.">
+<meta name="twitter:image" content="https://www.varnish-software.com/orca/images/varnish-orca.svg">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.varnish-software.com/#organization",
+      "name": "Varnish Software",
+      "url": "https://www.varnish-software.com/",
+      "logo": "https://www.varnish-software.com/orca/images/varnish-orca.svg",
+      "sameAs": ["https://twitter.com/varnishsoftware"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Varnish Virtual Registry (Orca)",
+      "alternateName": "Varnish Orca",
+      "applicationCategory": "DeveloperApplication",
+      "applicationSubCategory": "Virtual Registry Manager",
+      "operatingSystem": "Docker, Kubernetes, Linux",
+      "url": "https://www.varnish-software.com/orca/",
+      "description": "Varnish Virtual Registry (Orca) is a vendor-neutral caching and routing layer that accelerates access to software artifacts (Docker, npm, Helm, Go, and more), cutting build times, egress, and registry cost.",
+      "publisher": { "@id": "https://www.varnish-software.com/#organization" },
+      "softwareHelp": "https://www.varnish-software.com/orca/docs",
+      "downloadUrl": "https://hub.docker.com/r/varnish/orca",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free tier available, with a 30-day Orca Premium trial"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette (Varnish brand) */
+    --navy:#0B142E;        /* Blue/100 */
+    --navy-2:#0D2363;      /* Blue/90  */
+    --blue-eyebrow:#0763ED;/* Blue/60  */
+    --blue-bright:#008CFF; /* Blue/50  */
+    --lime:#B4E52E;        /* Lime/50  */
+    --lime-soft:#E6F7B7;   /* Lime/20  */
+    --lime-deep:#628012;   /* Lime/80  */
+    --teal:#00BECC;        /* Teal/50  */
+    --ink:#0B142E;
+    --body:#4E5157;        /* Gray/70  */
+    --line:#E1E2E3;        /* Gray/30  */
+    --surface:#FFFFFF;
+    --surface-2:#FAFAFA;   /* Gray/05  */
+    --surface-3:#F4F6F8;
+    --num:#E1E2E3;
+    --on-navy:#FFFFFF;
+    --on-navy-soft:rgba(255,255,255,.70);
+    --on-navy-faint:rgba(255,255,255,.45);
+    --tag-green:#12B982;
+    --tag-green-bg:#E4F7EF;
+    --tag-amber:#C2641F;
+    --tag-amber-bg:#FBEDDF;
+    --confirm-bg:#FFF3C4;
+    --confirm-line:#E0B400;
+    /* type */
+    --display:'Tiempos Headline','Spectral',Georgia,'Times New Roman',serif;
+    --sans:'Varnish Sans','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:'Varnish Mono','IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:var(--sans);color:var(--body);background:var(--surface);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:16px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  section{padding:88px 0}
+
+  /* ---------- type helpers ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-eyebrow);font-weight:500;display:block;margin-bottom:18px}
+  .eyebrow.lime{color:var(--lime)}
+  h1,h2,h3{font-family:var(--display);font-weight:300;color:var(--ink);line-height:1.12;letter-spacing:-.01em}
+  h1{font-size:54px}
+  h2{font-size:40px}
+  h3{font-size:26px}
+  .lead{font-size:18px;color:var(--body);max-width:62ch}
+  .mono{font-family:var(--mono)}
+
+  /* on dark */
+  .dark{background:var(--navy);color:var(--on-navy-soft)}
+  .dark h1,.dark h2,.dark h3{color:#fff}
+  .dark .lead{color:var(--on-navy-soft)}
+
+  /* ---------- buttons ---------- */
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:.15s ease;white-space:nowrap}
+  .btn-lime{background:var(--lime);color:#16210a;border-color:var(--lime)}
+  .btn-lime:hover{filter:brightness(1.05)}
+  .btn-dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn-dark:hover{background:#1a274a}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink)}
+  .dark .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+  .dark .btn-ghost:hover{border-color:#fff}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+  /* ---------- top utility + header ---------- */
+  .utility{background:#000;color:rgba(255,255,255,.8);font-size:12px}
+  .utility .wrap{display:flex;justify-content:flex-end;gap:18px;padding-top:8px;padding-bottom:8px}
+  .utility a{color:rgba(255,255,255,.8);text-decoration:none}
+  .utility a:hover{color:#fff}
+
+  .site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60}
+  .site-header .wrap{display:flex;align-items:center;gap:28px;padding-top:16px;padding-bottom:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);font-size:18px;text-decoration:none;white-space:nowrap}
+  .brand .dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--blue-bright),var(--navy-2));display:inline-block}
+  .brand .sub{color:var(--body);font-weight:500;border-left:1px solid var(--line);padding-left:10px;margin-left:2px;font-size:15px}
+  .main-nav{display:flex;gap:22px;margin-left:8px;flex:1}
+  .main-nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500}
+  .main-nav a:hover{color:var(--blue-eyebrow)}
+  .header-cta{margin-left:auto}
+
+  /* section nav */
+  .section-nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:57px;z-index:55}
+  .section-nav .wrap{display:flex;gap:24px;overflow-x:auto;padding-top:13px;padding-bottom:13px;scrollbar-width:none}
+  .section-nav .wrap::-webkit-scrollbar{display:none}
+  .section-nav a{color:var(--body);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
+  .section-nav a:hover{color:var(--ink)}
+  .section-nav a.active{color:var(--blue-eyebrow);font-weight:600}
+
+  /* ---------- internal note + confirm ---------- */
+  .internal-note{border:1px dashed var(--confirm-line);background:#FFFCEF;border-radius:8px;padding:9px 16px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:#7a5c00;display:flex;gap:10px;align-items:center}
+  mark.confirm{background:var(--confirm-bg);color:#5a4500;padding:0 3px;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--navy) 0%,#0c1736 100%)}
+  .hero .grid{display:grid;grid-template-columns:1.18fr 0.9fr;gap:48px;align-items:center}
+  .hero .btn-row{gap:10px}
+  .hero .btn{padding:12px 18px;font-size:14.5px}
+  .hero h1{margin-bottom:20px}
+  .hero .lead{color:var(--on-navy-soft);margin-bottom:28px}
+  .hero .lead strong{color:#fff;font-weight:600}
+  .hero .quickstart{margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--on-navy-soft);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero .quickstart code{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:6px;padding:4px 9px;color:#dfe7ff}
+  .hero .quickstart a{color:var(--lime);text-decoration:none}
+  .caption{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--on-navy-faint);margin-top:22px;text-transform:uppercase}
+
+  /* hero diagram */
+  .hero-visual{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:24px}
+  .diagram{display:grid;grid-template-columns:1fr auto 1.25fr auto 1fr;gap:8px;align-items:center}
+  .diag-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 12px;text-align:center}
+  .diag-box .t{font-weight:600;color:#fff;font-size:13px;margin-bottom:6px}
+  .diag-box .d{font-family:var(--mono);font-size:9.5px;line-height:1.5;color:var(--on-navy-faint)}
+  .diag-core{background:rgba(0,140,255,.10);border:1px solid rgba(102,186,255,.5);border-radius:12px;padding:14px 12px}
+  .diag-core .t{font-weight:600;color:#fff;font-size:13px;text-align:center}
+  .diag-core .st{font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--lime);text-align:center;text-transform:uppercase;margin-bottom:10px}
+  .diag-core ul{list-style:none;display:grid;gap:7px}
+  .diag-core li{font-size:11px;color:#dfe7ff;display:flex;align-items:center;gap:7px}
+  .diag-core li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-bright);flex:none}
+  .arrow{color:var(--on-navy-faint);font-size:16px;text-align:center}
+  .diag-foot{display:flex;gap:8px;margin-top:14px;justify-content:center;flex-wrap:wrap}
+  .diag-foot span{font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:var(--on-navy-soft);border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:5px 9px}
+  .logo-head{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-navy-soft);text-align:center;margin-bottom:18px}
+  .logo-wall{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .logo{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:11px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:62px}
+  .logo .li{height:22px;width:22px;fill:#fff;opacity:.92}
+  .logo span{font-family:var(--mono);font-size:8px;letter-spacing:.02em;color:var(--on-navy-faint);text-align:center;line-height:1.15}
+  .logo-foot{font-size:11.5px;color:var(--on-navy-faint);margin-top:16px;text-align:center;line-height:1.6}
+
+  /* flow chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:30px}
+  .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 13px;color:var(--on-navy-soft);display:inline-flex;align-items:center;gap:7px}
+  .chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
+  .chips .sep{color:var(--on-navy-faint);font-family:var(--sans)}
+  .chips.light .chip{border-color:var(--line);color:var(--body)}
+  .chips.light .chip::before{background:var(--blue-eyebrow)}
+
+  /* ---------- centered section head ---------- */
+  .center{text-align:center}
+  .center .eyebrow{margin-left:auto;margin-right:auto}
+  .center .lead{margin-left:auto;margin-right:auto}
+  .sec-head{margin-bottom:48px}
+  .sec-head h2{margin-bottom:16px}
+
+  /* problem cards */
+  .cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card-media{height:150px}
+  .card-media svg{display:block;width:100%;height:100%}
+  .card-body{padding:24px}
+  .card .ic{width:38px;height:38px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:var(--blue-eyebrow)}
+  .card h3{font-family:var(--sans);font-weight:600;font-size:17px;color:var(--ink);margin-bottom:8px;letter-spacing:0}
+  .card p{font-size:14.5px}
+
+  /* comparison */
+  .subhead{text-align:center;margin:8px 0 6px}
+  .subhead h3{font-size:24px}
+  .sub-body{text-align:center;color:var(--body);margin-bottom:40px}
+  .dark .sub-body{color:var(--on-navy-soft)}
+  .cmp-pillars{display:grid;gap:9px;margin-top:4px}
+  .cmp-pillars div{font-size:13px;color:var(--on-navy-soft);line-height:1.5}
+  .cmp-pillars .pl{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin-right:8px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .cmp{border-radius:16px;padding:28px}
+  .cmp-a{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16)}
+  .cmp-b{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.10)}
+  .cmp .who{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--on-navy-soft);margin-bottom:4px;font-family:var(--mono);letter-spacing:.04em}
+  .cmp .ttl{font-family:var(--display);font-weight:300;color:#fff;font-size:22px;margin-bottom:20px}
+  .steps{list-style:none;display:grid;gap:0;margin-bottom:20px}
+  .steps li{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.10);font-size:14px;color:#e6ebf5}
+  .steps li:last-child{border-bottom:1px solid rgba(255,255,255,.10)}
+  .steps .n{font-family:var(--mono);font-size:11px;color:var(--on-navy-faint)}
+  .steps .point{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--lime);margin-left:auto}
+  .cmp-b .steps .point{color:#F8A760}
+  .tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+  .tag-green{background:rgba(18,185,130,.16);color:#5ED7A6}
+  .tag-amber{background:rgba(214,125,65,.16);color:#F8A760}
+  .cmp .note{font-size:13px;color:var(--on-navy-soft);line-height:1.6}
+
+  /* quote */
+  .quote-card{background:var(--surface-2);border:1px solid var(--line);border-radius:18px;padding:46px;position:relative;max-width:840px;margin:0 auto}
+  .quote-card .qm{font-family:var(--display);font-size:90px;line-height:.6;color:var(--line);position:absolute;top:30px;right:36px}
+  .quote-card blockquote{font-family:var(--display);font-weight:300;font-size:26px;line-height:1.4;color:var(--ink);margin-bottom:24px;max-width:62ch}
+  .quote-card .by{font-weight:600;color:var(--ink);font-size:15px}
+  .quote-card .role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--body);margin-top:2px}
+  .quote-card .read{margin-top:22px}
+
+  /* capabilities */
+  .cap{display:grid;grid-template-columns:64px 1fr 1fr;gap:28px;align-items:start;padding:34px 0;border-top:1px solid var(--line)}
+  .cap:last-child{border-bottom:1px solid var(--line)}
+  .cap .num{font-family:var(--display);font-weight:300;font-size:46px;color:var(--num);line-height:1}
+  .cap h3{font-family:var(--sans);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:0;margin-bottom:8px}
+  .cap p{font-size:15px;max-width:46ch}
+  .cap-detail{font-family:var(--mono);font-size:12.5px;color:var(--body);display:grid;gap:9px;align-content:start;padding-top:6px}
+  .cap-detail .row{display:flex;gap:10px}
+  .cap-detail .k{color:var(--blue-eyebrow);font-weight:500;min-width:135px;text-transform:uppercase;font-size:10.5px;letter-spacing:.06em;padding-top:2px}
+  .cap-code{background:var(--navy);border-radius:10px;padding:14px 16px;color:#cfe0ff;font-family:var(--mono);font-size:12px;line-height:1.7}
+  .cap-code .c{color:#6b7da6}
+  .cap-code .g{color:var(--lime)}
+
+  /* use cases grid */
+  .cards-6{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .uc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px}
+  .uc .ic{color:var(--blue-eyebrow);margin-bottom:14px}
+  .uc h3{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink);letter-spacing:0;margin-bottom:7px}
+  .uc p{font-size:14px}
+
+  /* how it works */
+  .how-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:start;margin-top:34px}
+  .terminal{background:#0c1226;border:1px solid rgba(255,255,255,.10);border-radius:12px;overflow:hidden}
+  .terminal .bar{background:#070c1c;padding:11px 14px;display:flex;align-items:center;gap:7px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .terminal .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+  .terminal .bar .r{background:#ff5f56}.terminal .bar .y{background:#ffbd2e}.terminal .bar .g{background:#27c93f}
+  .terminal .bar .lbl{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.4);text-transform:uppercase}
+  .terminal pre{padding:18px;font-family:var(--mono);font-size:12.5px;line-height:1.75;color:#cfe0ff;overflow-x:auto}
+  .terminal .c{color:#6b7da6}
+  .terminal .g{color:var(--lime)}
+  .terminal .m{color:#66BAFF}
+  .how-feats{display:grid;gap:18px}
+  .how-feat{display:flex;gap:14px}
+  .how-feat .ic{color:var(--blue-eyebrow);flex:none;margin-top:2px}
+  .how-feat h3{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink);letter-spacing:0;margin-bottom:4px}
+  .how-feat p{font-size:14px}
+  .how-intro h3{font-family:var(--sans);font-weight:600;font-size:20px;color:var(--ink);letter-spacing:0;margin-bottom:10px}
+  .how-intro p{font-size:15px;color:var(--body)}
+
+  /* get started */
+  .gs-step{display:grid;grid-template-columns:54px 1fr;gap:22px;padding:30px 0;border-top:1px solid var(--line)}
+  .gs-step .sn{font-family:var(--display);font-weight:300;font-size:34px;color:var(--blue-eyebrow);line-height:1}
+  .gs-step h3{font-family:var(--sans);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:0;margin-bottom:10px}
+  .gs-step p{font-size:15px;margin-bottom:14px;max-width:64ch}
+
+  /* tabs (shared) */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{font-family:var(--sans);font-size:13px;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;color:var(--body);display:flex;align-items:center;gap:7px}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab-panel{display:none}
+  .tab-panel.active{display:block}
+  .codeblock{background:var(--navy);border-radius:10px;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#cfe0ff;overflow-x:auto}
+  .codeblock .c{color:#6b7da6}
+
+  .tut-links{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 16px}
+  .tut-links a{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);text-decoration:none}
+  .tut-links a:hover{border-color:var(--ink)}
+
+  /* trial band (lime) */
+  .trial-band{background:linear-gradient(110deg,var(--lime) 0%,#9bce25 100%);color:#16210a}
+  .trial-band h2{color:#16210a}
+  .trial-band .lead{color:#27340f;max-width:58ch}
+  .trial-band .btn-ghost{color:#16210a;border-color:rgba(0,0,0,.35)}
+  .trial-band .btn-ghost:hover{border-color:#16210a}
+
+  /* included list */
+  .incl{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;margin-top:18px;max-width:760px}
+  .incl li{list-style:none;display:flex;gap:10px;font-size:14.5px;color:var(--body)}
+  .incl li .ck{color:var(--tag-green);flex:none;margin-top:3px}
+  .gs-foot{font-size:13.5px;color:var(--body);margin-top:24px;padding-top:18px;border-top:1px solid var(--line);max-width:72ch}
+  .trial-unlock{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin-top:38px;background:linear-gradient(110deg,#F2FBDD,#FBFEF3);border:1px solid var(--lime);border-radius:16px;padding:32px}
+  .trial-unlock h3{font-family:var(--sans);font-weight:600;font-size:18px;color:var(--ink);letter-spacing:0}
+  .trial-unlock .incl{grid-template-columns:1fr;margin-top:0;max-width:none}
+  .stepper{margin-top:8px}
+  .step-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:22px}
+  .step-tab{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-size:14px;font-weight:500;color:var(--body);background:none;border:none;border-bottom:2px solid transparent;padding:11px 12px;cursor:pointer;margin-bottom:-1px}
+  .step-tab .sn{font-family:var(--display);font-weight:300;font-size:18px;color:var(--num);line-height:1}
+  .step-tab:hover{color:var(--ink)}
+  .step-tab.active{color:var(--ink);border-bottom-color:var(--blue-eyebrow)}
+  .step-tab.active .sn{color:var(--blue-eyebrow)}
+  .step-panel{display:none}
+  .step-panel.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:.3}to{opacity:1}}
+  .step-panel h3{font-family:var(--sans);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:0;margin-bottom:8px}
+  .step-panel p{font-size:15px;margin-bottom:14px;max-width:64ch}
+
+  /* results (dark) */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:8px 0 30px}
+  .stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:26px 22px;text-align:center}
+  .stat .v{font-family:var(--display);font-weight:300;font-size:48px;color:var(--lime);line-height:1}
+  .stat .l{font-size:13.5px;color:var(--on-navy-soft);margin-top:8px}
+  .framing{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-navy-soft);margin-bottom:26px}
+  .proof{max-width:820px;margin:0 auto;display:grid;gap:10px}
+  .proof li{list-style:none;display:flex;gap:12px;font-size:14.5px;color:var(--on-navy-soft);justify-content:center;text-align:center}
+  .proof li::before{content:"›";color:var(--lime);font-weight:700}
+  .framing2{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:760px;margin:10px auto 0;text-align:center}
+  .framing2 .f-top{font-size:15px;color:var(--on-navy-soft)}
+  .framing2 .f-em{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);font-weight:500;margin-top:5px}
+  .proof-one{text-align:center;font-size:14px;color:var(--on-navy-soft);margin-top:26px}
+
+  /* built for */
+  .cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .bf{border:1px solid var(--line);border-radius:13px;padding:22px}
+  .bf h3{font-family:var(--sans);font-weight:600;font-size:15.5px;color:var(--ink);letter-spacing:0;margin-bottom:8px}
+  .bf p{font-size:13.5px}
+
+  /* technical deep dive (dark, tabbed) */
+
+  /* specs */
+  .spec-block{display:grid;gap:26px;max-width:920px}
+  .spec-row h3{font-family:var(--sans);font-weight:600;font-size:15px;color:var(--ink);letter-spacing:0;margin-bottom:8px}
+  .spec-row p{font-size:14.5px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pills span{font-size:12.5px;border:1px solid var(--line);border-radius:7px;padding:6px 11px;color:var(--ink);background:#fff}
+  .pills span.confirm-pill{background:var(--confirm-bg);border-color:var(--confirm-line);color:#5a4500}
+
+  /* resources */
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .res{border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column}
+  .res .ic{color:var(--blue-eyebrow);margin-bottom:14px}
+  .res h3{font-family:var(--sans);font-weight:600;font-size:16px;color:var(--ink);letter-spacing:0;margin-bottom:7px}
+  .res p{font-size:13.5px;margin-bottom:16px;flex:1}
+  .res .lk{font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;align-self:flex-start}
+  .res .lk:hover{border-color:var(--ink)}
+
+  /* where it fits */
+  .fit-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .fit-links a{border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--ink);text-decoration:none;font-weight:500;font-size:14.5px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .fit-links a:hover{border-color:var(--ink)}
+  .fit-links a span{color:var(--blue-eyebrow)}
+
+  /* final cta */
+  .final{background:linear-gradient(120deg,#0D2363 0%,#0763ED 55%,#0B418C 100%);text-align:center}
+  .final h2{color:#fff;font-size:42px;margin-bottom:18px}
+  .final p{color:rgba(255,255,255,.82);max-width:60ch;margin:0 auto 28px}
+  .final .btn-row{justify-content:center}
+
+  /* footer */
+  .footer{background:var(--navy);color:var(--on-navy-soft);padding:64px 0 28px}
+  .footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+  .footer h4{color:#fff;font-size:15px;margin-bottom:14px;font-family:var(--sans);font-weight:600}
+  .footer a{color:var(--on-navy-soft);text-decoration:none;font-size:13.5px;display:block;margin-bottom:9px}
+  .footer a:hover{color:#fff}
+  .footer .legal{padding-top:22px;font-size:12px;color:var(--on-navy-faint)}
+
+  /* responsive */
+  @media (max-width:900px){
+    h1{font-size:38px}h2{font-size:30px}
+    .hero .grid{grid-template-columns:1fr}
+    .compare,.how-grid,.cards-3,.cards-6,.res-grid,.fit-links,.incl{grid-template-columns:1fr}
+    .cards-4{grid-template-columns:1fr 1fr}
+    .trial-unlock{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .framing2{grid-template-columns:1fr}
+    .cap{grid-template-columns:1fr}
+    .cap .num{font-size:36px}
+    .main-nav{display:none}
+    .diagram{grid-template-columns:1fr;gap:10px}
+    .logo-wall{grid-template-columns:repeat(4,1fr)}
+    .arrow{transform:rotate(90deg)}
+  }
+
+  /* inline Lucide icons (brand iconography) */
+  .uc .ic svg,.res .ic svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .step-panel p a{color:var(--blue-eyebrow);text-decoration:none;font-weight:500}
+  .step-panel p a:hover{text-decoration:underline}
+  .codeblock .g{color:var(--lime)}
+  .tab-panel .cmd-label{font-size:13px;color:var(--body);margin:14px 0 7px}
+  .tab-panel .cmd-label:first-child{margin-top:0}
+  .tab-panel .codeblock+.cmd-label{margin-top:16px}
+  .tab-panel .tab-ref{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0 0}
+  .tab-panel .tab-ref a{font-family:var(--mono);font-size:12px;color:var(--blue-eyebrow);text-decoration:none}
+  .tab-panel .tab-ref a:hover{text-decoration:underline}
+  /* trial request form */
+  .trial-form{max-width:660px;margin-top:4px}
+  .trial-form .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  .trial-form .full{grid-column:1 / -1}
+  .trial-form label{display:block;font-size:12.5px;font-weight:500;color:var(--ink);margin-bottom:6px}
+  .trial-form label .req{color:#D23B3B;margin-left:2px}
+  .trial-form input[type=text],.trial-form input[type=email]{width:100%;font-family:var(--sans);font-size:14.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 14px;outline:none;transition:border-color .15s}
+  .trial-form input[type=text]:focus,.trial-form input[type=email]:focus{border-color:var(--blue-eyebrow)}
+  .trial-form input::placeholder{color:#9aa0a8}
+  .consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12.5px;color:var(--body);line-height:1.5;max-width:620px}
+  .consent input{width:16px;height:16px;flex:none;margin-top:2px;accent-color:var(--blue-eyebrow)}
+  .consent a{color:var(--blue-eyebrow);text-decoration:none}
+  .consent a:hover{text-decoration:underline}
+  .recaptcha-badge{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:#F4F6F8;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--body);line-height:1.3}
+  .recaptcha-badge .rc-mark{width:28px;height:28px;border-radius:6px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--blue-eyebrow);flex:none}
+  .recaptcha-badge .rc-sub{color:var(--on-navy-faint);color:#9aa0a8}
+  .trial-form .submit-row{margin-top:18px}
+  @media(max-width:600px){.trial-form .fields{grid-template-columns:1fr}}
+  .cap .cap-pair{font-family:var(--mono);font-size:11px;color:var(--body);margin-top:12px;line-height:1.4}
+  .cap .cap-pair span{color:var(--blue-eyebrow);text-transform:uppercase;letter-spacing:.06em;font-weight:500;margin-right:7px}
+  .res-changelog{margin-top:22px;font-size:14px;color:var(--body)}
+  .res-changelog a{color:var(--blue-eyebrow);text-decoration:none;font-weight:500}
+  .res-changelog a:hover{text-decoration:underline}
+  .arch-wrap{overflow-x:auto;margin-top:6px}
+  .arch-wrap svg{width:100%;height:auto;display:block}
+  @media(max-width:820px){.arch-wrap svg{min-width:720px}}
+</style>
+</head>
+<body>
+
+<!-- utility bar -->
+<div class="utility"><div class="wrap"><a href="#">Support</a><a href="#">Developer Portal</a></div></div>
+
+<!-- header -->
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="#top"><span class="dot"></span>Varnish<span class="sub">Virtual Registry</span></a>
+  <nav class="main-nav">
+    <a href="#">Products</a><a href="#">Solutions</a><a href="#">Industries</a><a href="#">Resources</a><a href="#">About</a>
+  </nav>
+  <a class="btn btn-lime header-cta" href="#get-started">Start free trial</a>
+</div></header>
+
+<!-- section nav -->
+<div class="section-nav"><div class="wrap" id="secnav">
+  <a href="#top" class="active">Overview</a>
+  <a href="#why">Why Orca</a>
+  <a href="#architecture">Architecture</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#use-cases">Use cases</a>
+  <a href="#results">Results</a>
+  <a href="#get-started">Get started</a>
+  <a href="#built-for">Built for</a>
+  <a href="#resources">Resources</a>
+</div></div>
+
+<!-- HERO -->
+<section class="hero dark" id="top"><div class="wrap">
+  <div class="grid">
+    <div>
+      <span class="eyebrow lime">Varnish Virtual Registry</span>
+      <h1>Faster builds, lower cost, no vendor lock-in.</h1>
+      <p class="lead">Varnish Virtual Registry, also known as Orca, is a high-performance caching, routing, and observability layer that accelerates access to software artifacts across modern software delivery and AI workloads. It's a vendor-neutral way to <strong>reduce build delays, infrastructure costs, egress, and dependency on overloaded and expensive repository platforms.</strong></p>
+      <div class="btn-row">
+        <a class="btn btn-lime" href="#get-started">Start your free trial</a>
+        <a class="btn btn-ghost" href="#">Read the docs</a>
+        <a class="btn btn-ghost" href="#">View on GitHub</a>
+      </div>
+      <div class="caption">Single access layer · No pipeline changes · Serves through outages</div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="logo-head">Accelerates the artifacts and registries you already use</div>
+      <div class="logo-wall">
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg><span>Docker / OCI</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.337 0c-.475 0-.861 1.016-.861 2.269 0 .527.069 1.011.183 1.396a8.514 8.514 0 0 0-3.961 1.22 5.229 5.229 0 0 0-.595-1.093c-.606-.866-1.34-1.436-1.79-1.43a.381.381 0 0 0-.217.066c-.39.273-.123 1.326.596 2.353.267.381.559.705.84.948a8.683 8.683 0 0 0-1.528 1.716h1.734a7.179 7.179 0 0 1 5.381-2.421 7.18 7.18 0 0 1 5.382 2.42h1.733a8.687 8.687 0 0 0-1.32-1.53c.35-.249.735-.643 1.078-1.133.719-1.027.986-2.08.596-2.353a.382.382 0 0 0-.217-.065c-.45-.007-1.184.563-1.79 1.43a4.897 4.897 0 0 0-.676 1.325 8.52 8.52 0 0 0-3.899-1.42c.12-.39.193-.887.193-1.429 0-1.253-.386-2.269-.862-2.269zM1.624 9.443v5.162h1.358v-1.968h1.64v1.968h1.357V9.443H4.62v1.838H2.98V9.443zm5.912 0v5.162h3.21v-1.108H8.893v-.95h1.64v-1.142h-1.64v-.84h1.853V9.443zm4.698 0v5.162h3.218v-1.362h-1.86v-3.8zm4.706 0v5.162h1.364v-2.643l1.357 1.225 1.35-1.232v2.65h1.365V9.443h-.614l-2.1 1.914-2.109-1.914zm-11.82 7.28a8.688 8.688 0 0 0 1.412 1.548 5.206 5.206 0 0 0-.841.948c-.719 1.027-.985 2.08-.596 2.353.39.273 1.289-.338 2.007-1.364a5.23 5.23 0 0 0 .595-1.092 8.514 8.514 0 0 0 3.961 1.219 5.01 5.01 0 0 0-.183 1.396c0 1.253.386 2.269.861 2.269.476 0 .862-1.016.862-2.269 0-.542-.072-1.04-.193-1.43a8.52 8.52 0 0 0 3.9-1.42c.121.4.352.865.675 1.327.719 1.026 1.617 1.637 2.007 1.364.39-.273.123-1.326-.596-2.353-.343-.49-.727-.885-1.077-1.135a8.69 8.69 0 0 0 1.202-1.36h-1.771a7.174 7.174 0 0 1-5.227 2.252 7.174 7.174 0 0 1-5.226-2.252z"/></svg><span>Helm</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"/></svg><span>npm</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg><span>PyPI</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.237.001c-.312-.013-.665.072-.828.457-.158.374-.283 1.188-.34 2.276l1.223.591c-.02-.737.007-1.43.076-2.066-.026.299-.056.96.006 2.039.019.342.049.725.088 1.15.002.024.002.047.007.069a45.485 45.485 0 0 0 .309 2.412c.057.368.126.752.195 1.16l-.01.01c.014.01.015.018.014.023l.03.16c.03.162.06.328.093.494l.108.553.056.289a61.72 61.72 0 0 0 .457 2.068c.09.382.186.78.287 1.186.098.386.199.783.309 1.193.096.362.199.735.303 1.117.003.018.012.036.015.055a145.826 145.826 0 0 0 .34 1.185l.049.174c.078.261.158.533.242.805a4.2 4.2 0 0 1-.293-.135l-.19-.654c-.02-.077-.042-.148-.062-.225l-.002-.004-.004-.002c-.087-.3-.17-.607-.257-.916-.023-.087-.044-.173-.069-.263l-.314-1.178c-.1-.381-.194-.765-.29-1.154-.094-.39-.185-.78-.277-1.172-.093-.401-.181-.8-.265-1.203-.085-.396-.161-.798-.24-1.193a50.315 50.315 0 0 1-.211-1.17c-.004-.013-.006-.03-.01-.041l.004-.002c-.057-.386-.116-.77-.174-1.15a60.905 60.905 0 0 1-.154-1.204 27.447 27.447 0 0 1-.172-2.41l-1.22-.59c-.004.074-.01.15-.013.23-.012.294-.02.605-.023.93a45.3 45.3 0 0 0 .006 1.157c.009.37.025.755.045 1.148.02.336.042.675.07 1.022l.002.039.006.004c.003.023.007.05.006.076.033.368.064.739.107 1.115a34.493 34.493 0 0 0 .303 2.125c.01.064.024.131.035.195a23.418 23.418 0 0 0 .547 2.32c.07.237.14.464.21.68.063.182.13.365.194.545.155.422.327.832.512 1.232l.006.004a.318.318 0 0 0 .02.05c.225.485.475.95.755 1.395.01.013.02.033.03.047-.455-.183-1.259-.098-1.253-.097.83.288 1.557.64 2.016 1.175-.183.2-.523.352-.953.477.594.064.924-.039 1.045-.092-.31.26-.483.732-.635 1.24.35-.57.696-.949 1.033-1.094.078.258.162.524.244.788A147.532 147.532 0 0 0 5.157 24a.56.56 0 0 0 .43-.312c.13-.282.83-1.775 1.908-3.875.413 1.303.88 2.679 1.386 4.109a.494.494 0 0 0 .076-.465 103.735 103.735 0 0 1-1.308-3.945c.154-.299.316-.612.484-.932.125.04.255.094.389.155.203.186.352.491.482.84a1.515 1.515 0 0 0-.334-1.098c1.335.258 2.547.09 3.287-.81a3.97 3.97 0 0 0 .192-.258c-.325.304-.682.404-1.313.273.996-.281 1.523-.617 2.035-1.22.12-.145.244-.303.371-.48-.943.722-1.927.822-2.9.493l-.045-.018c.914.02 2.203-.474 3.092-1.189.41-.33.796-.73 1.17-1.21.28-.359.55-.76.82-1.216.234-.393.468-.824.7-1.293a2.83 2.83 0 0 1-.74.137l-.144.008c-.048.002-.093 0-.146.002.885-.198 1.5-.74 1.994-1.447-.24.117-.628.262-1.07.297-.058.006-.12.006-.182.006-.013-.002-.028 0-.047-.002.306-.078.574-.178.81-.309a3.363 3.363 0 0 0 .358-.236c.044-.037.088-.07.13-.106.099-.086.193-.18.28-.287.028-.034.056-.063.08-.098.036-.05.073-.098.104-.146a8.388 8.388 0 0 0 .51-.828c.015-.031.032-.057.046-.088.04-.084.08-.16.11-.227.042-.099.074-.179.092-.238a.515.515 0 0 1-.108.051c-.273.112-.727.187-1.086.201-.004 0-.008 0-.013.004h-.067c.72-.214 1.067-.45 1.422-.818a13.883 13.883 0 0 0 1.154-1.428c.264-.37.505-.738.692-1.072a6.5 6.5 0 0 0 .298-.592c.066-.157.122-.305.172-.45-.466.01-.986.011-1.48 0 .495.01 1.015.007 1.484-.005.5-1.485.063-2.262.063-2.262s-.526-1.212-1.4-.851c-.426.175-1.172.73-2.083 1.56l.514 1.45a17.561 17.561 0 0 1 1.703-1.602c-.257.22-.807.726-1.615 1.644-.256.29-.537.624-.844.997-.017.02-.035.038-.047.06a51.435 51.435 0 0 0-1.666 2.187c-.248.34-.498.704-.765 1.088h-.016c.002.02-.004.028-.01.032l-.101.152c-.104.155-.213.31-.318.47l-.352.534c-.061.09-.124.181-.186.277-.184.282-.367.573-.558.873a97.351 97.351 0 0 0-1.428 2.338 96.866 96.866 0 0 0-1.341 2.343c-.012.017-.02.04-.034.057a197.256 197.256 0 0 0-.668 1.223l-.097.181c-.17.318-.346.642-.52.979 0 .004-.005.008-.006.013-.026.048-.05.093-.072.141-.117.222-.218.424-.45.87a1.352 1.352 0 0 0-.233-.182l.345-.65c.047-.089.096-.177.143-.27l.04-.077.546-1.001.13-.233v-.006l-.001-.006c.169-.31.345-.62.52-.94.051-.087.102-.173.153-.265.224-.395.454-.794.684-1.197a91.685 91.685 0 0 1 2.135-3.504c.247-.386.503-.77.754-1.152.092-.138.182-.272.279-.41a72.9 72.9 0 0 1 .48-.701c.007-.012.019-.024.026-.037h.006c.26-.356.517-.713.773-1.065.278-.373.554-.735.83-1.09a31.075 31.075 0 0 1 1.777-2.075l-.515-1.446c-.06.057-.126.116-.192.178a32.37 32.37 0 0 0-.758.729c-.295.294-.597.606-.912.935a46.032 46.032 0 0 0-1.632 1.838l-.03.033.002.008c-.017.02-.033.044-.054.064-.266.323-.538.649-.801.985a39.105 39.105 0 0 0-1.445 1.95c-.043.06-.085.126-.127.186a26.458 26.458 0 0 0-1.403 2.303c-.13.247-.256.485-.37.715-.096.195-.187.395-.278.591-.21.463-.398.93-.566 1.399l.002.006a.36.36 0 0 0-.026.058c-.108.303-.203.608-.29.914-.14.174-.302.325-.483.46a3.505 3.505 0 0 0-.131-.153 5.148 5.148 0 0 0 .824-2.211 6.4 6.4 0 0 0-.016-1.488c-.046-.4-.126-.82-.238-1.274-.097-.393-.217-.81-.363-1.248-.091.185-.22.367-.379.545l-.086.094c-.029.032-.06.06-.092.094.434-.674.486-1.397.358-2.148a2.722 2.722 0 0 1-.49.85c-.033.038-.072.077-.11.116-.01.007-.019.018-.033.028.144-.24.25-.467.318-.698a1.29 1.29 0 0 0 .04-.146 2.85 2.85 0 0 0 .038-.225l.018-.146a2.11 2.11 0 0 0-.002-.354c-.003-.04-.004-.076-.01-.113-.01-.055-.016-.105-.027-.154a7.416 7.416 0 0 0-.193-.84c-.01-.028-.015-.056-.026-.084-.027-.079-.048-.149-.072-.209a2.1 2.1 0 0 0-.09-.209.455.455 0 0 1-.035.1c-.102.24-.34.57-.557.8-.003.003-.007.005-.007.01l-.04.043c.318-.58.39-.946.385-1.398a12.274 12.274 0 0 0-.16-1.615 10.68 10.68 0 0 0-.232-1.104 5.853 5.853 0 0 0-.18-.558 6.337 6.337 0 0 0-.172-.391 26.18 26.18 0 0 0 .002-.004C5.576.341 4.82.124 4.82.124s-.27-.11-.582-.123zm3.38 15.783l.032.082v.002c-.06.033-.116.067-.178.097-.012.004-.024.012-.039.018a2.41 2.41 0 0 0 .186-.2zm-.603 1.626c.13.136.25.242.354.32l.07.227a1.866 1.866 0 0 0-.246.053l-.03-.098c-.024-.084-.048-.17-.076-.257l-.021-.073zm.26.875a2.34 2.34 0 0 1 .271.01l.07.229a.778.778 0 0 1 .247-.004l-.326.627a127.643 127.643 0 0 1-.262-.862z"/></svg><span>Maven</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.998.342a1.997 1.997 0 1 0 0 3.995 1.997 1.997 0 0 0 0-3.995zm9.18 4.34a6.156 6.156 0 0 0-6.153 6.155v6.667c0 3.4 2.756 6.154 6.154 6.154h6.667c3.4 0 6.154-2.755 6.154-6.154v-6.667a6.154 6.154 0 0 0-6.154-6.155zm-1.477 2.8a2.496 2.496 0 1 1 0 4.993 2.496 2.496 0 0 1 0-4.993zm7.968 6.16a3.996 3.996 0 1 1-.002 7.992 3.996 3.996 0 0 1 .002-7.992z"/></svg><span>NuGet</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z"/></svg><span>Go</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/></svg><span>Cargo</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.617 11.473l4.686 3.695-3.102-7.662zM12 0C5.371 0 0 5.371 0 12s5.371 12 12 12 12-5.371 12-12S18.629 0 12 0zm5.797 17.305c-.011.471-.403.842-.875.83-.236 0-.416-.09-.664-.293l-6.19-5-2.079 5.203H6.191L11.438 5.44c.124-.314.427-.52.764-.506.326-.014.63.189.742.506l4.774 11.494c.045.111.08.234.08.348-.001.009-.001.009-.001.023z"/></svg><span>Ansible</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.88 12.685c-.4 0 .08.2.601.28.14-.1.27-.22.39-.33a3.001 3.001 0 01-.99.05m2.14-.53c.23-.33.4-.69.47-1.06-.06.27-.2.5-.33.73-.75.47-.07-.27 0-.56-.8 1.01-.11.6-.14.89m.781-2.05c.05-.721-.14-.501-.2-.221.07.04.13.5.2.22M12.38.31c.2.04.45.07.42.12.23-.05.28-.1-.43-.12m.43.12l-.15.03.14-.01V.43m6.633 9.944c.02.64-.2.95-.38 1.5l-.35.181c-.28.54.03.35-.17.78-.44.39-1.34 1.22-1.62 1.301-.201 0 .14-.25.19-.34-.591.4-.481.6-1.371.85l-.03-.06c-2.221 1.04-5.303-1.02-5.253-3.842-.03.17-.07.13-.12.2a3.551 3.552 0 012.001-3.501 3.361 3.362 0 013.732.48 3.341 3.342 0 00-2.721-1.3c-1.18.01-2.281.76-2.651 1.57-.6.38-.67 1.47-.93 1.661-.361 2.601.66 3.722 2.38 5.042.27.19.08.21.12.35a4.702 4.702 0 01-1.53-1.16c.23.33.47.66.8.91-.55-.18-1.27-1.3-1.48-1.35.93 1.66 3.78 2.921 5.261 2.3a6.203 6.203 0 01-2.33-.28c-.33-.16-.77-.51-.7-.57a5.802 5.803 0 005.902-.84c.44-.35.93-.94 1.07-.95-.2.32.04.16-.12.44.44-.72-.2-.3.46-1.24l.24.33c-.09-.6.74-1.321.66-2.262.19-.3.2.3 0 .97.29-.74.08-.85.15-1.46.08.2.18.42.23.63-.18-.7.2-1.2.28-1.6-.09-.05-.28.3-.32-.53 0-.37.1-.2.14-.28-.08-.05-.26-.32-.38-.861.08-.13.22.33.34.34-.08-.42-.2-.75-.2-1.08-.34-.68-.12.1-.4-.3-.34-1.091.3-.25.34-.74.54.77.84 1.96.981 2.46-.1-.6-.28-1.2-.49-1.76.16.07-.26-1.241.21-.37A7.823 7.824 0 0017.702 1.6c.18.17.42.39.33.42-.75-.45-.62-.48-.73-.67-.61-.25-.65.02-1.06 0C15.082.73 14.862.8 13.8.4l.05.23c-.77-.25-.9.1-1.73 0-.05-.04.27-.14.53-.18-.741.1-.701-.14-1.431.03.17-.13.36-.21.55-.32-.6.04-1.44.35-1.18.07C9.6.68 7.847 1.3 6.867 2.22L6.838 2c-.45.54-1.96 1.611-2.08 2.311l-.131.03c-.23.4-.38.85-.57 1.261-.3.52-.45.2-.4.28-.6 1.22-.9 2.251-1.16 3.102.18.27 0 1.65.07 2.76-.3 5.463 3.84 10.776 8.363 12.006.67.23 1.65.23 2.49.25-.99-.28-1.12-.15-2.08-.49-.7-.32-.85-.7-1.34-1.13l.2.35c-.971-.34-.57-.42-1.361-.67l.21-.27c-.31-.03-.83-.53-.97-.81l-.34.01c-.41-.501-.63-.871-.61-1.161l-.111.2c-.13-.21-1.52-1.901-.8-1.511-.13-.12-.31-.2-.5-.55l.14-.17c-.35-.44-.64-1.02-.62-1.2.2.24.32.3.45.33-.88-2.172-.93-.12-1.601-2.202l.15-.02c-.1-.16-.18-.34-.26-.51l.06-.6c-.63-.74-.18-3.102-.09-4.402.07-.54.53-1.1.88-1.981l-.21-.04c.4-.71 2.341-2.872 3.241-2.761.43-.55-.09 0-.18-.14.96-.991 1.26-.7 1.901-.88.7-.401-.6.16-.27-.151 1.2-.3.85-.7 2.421-.85.16.1-.39.14-.52.26 1-.49 3.151-.37 4.562.27 1.63.77 3.461 3.011 3.531 5.132l.08.02c-.04.85.13 1.821-.17 2.711l.2-.42M9.54 13.236l-.05.28c.26.35.47.73.8 1.01-.24-.47-.42-.66-.75-1.3m.62-.02c-.14-.15-.22-.34-.31-.52.08.32.26.6.43.88l-.12-.36m10.945-2.382l-.07.15c-.1.76-.34 1.511-.69 2.212.4-.73.65-1.541.75-2.362M12.45.12c.27-.1.66-.05.95-.12-.37.03-.74.05-1.1.1l.15.02M3.006 5.142c.07.57-.43.8.11.42.3-.66-.11-.18-.1-.42m-.64 2.661c.12-.39.15-.62.2-.84-.35.44-.17.53-.2.83"/></svg><span>Debian</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.009 13.386c1.577 0 3.86-.326 3.86-2.202a1.765 1.765 0 0 0-.04-.431l-.94-4.08c-.216-.898-.406-1.305-1.982-2.093-1.223-.625-3.888-1.658-4.676-1.658-.733 0-.947.946-1.822.946-.842 0-1.467-.706-2.255-.706-.757 0-1.25.515-1.63 1.576 0 0-1.06 2.99-1.197 3.424a.81.81 0 0 0-.028.245c0 1.162 4.577 4.974 10.71 4.974m4.101-1.435c.218 1.032.218 1.14.218 1.277 0 1.765-1.984 2.745-4.593 2.745-5.895.004-11.06-3.451-11.06-5.734a2.326 2.326 0 0 1 .19-.925C2.746 9.415 0 9.794 0 12.217c0 3.969 9.405 8.861 16.851 8.861 5.71 0 7.149-2.582 7.149-4.62 0-1.605-1.387-3.425-3.887-4.512"/></svg><span>RPM</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.01 10.207h-.944l-.515 2.648h.838c.556 0 .97-.105 1.242-.314.272-.21.455-.559.55-1.049.092-.47.05-.802-.124-.995-.175-.193-.523-.29-1.047-.29zM12 5.688C5.373 5.688 0 8.514 0 12s5.373 6.313 12 6.313S24 15.486 24 12c0-3.486-5.373-6.312-12-6.312zm-3.26 7.451c-.261.25-.575.438-.917.551-.336.108-.765.164-1.285.164H5.357l-.327 1.681H3.652l1.23-6.326h2.65c.797 0 1.378.209 1.744.628.366.418.476 1.002.33 1.752a2.836 2.836 0 0 1-.305.847c-.143.255-.33.49-.561.703zm4.024.715l.543-2.799c.063-.318.039-.536-.068-.651-.107-.116-.336-.174-.687-.174H11.46l-.704 3.625H9.388l1.23-6.327h1.367l-.327 1.682h1.218c.767 0 1.295.134 1.586.401s.378.7.263 1.299l-.572 2.944h-1.389zm7.597-2.265a2.782 2.782 0 0 1-.305.847c-.143.255-.33.49-.561.703a2.44 2.44 0 0 1-.917.551c-.336.108-.765.164-1.286.164h-1.18l-.327 1.682h-1.378l1.23-6.326h2.649c.797 0 1.378.209 1.744.628.366.417.477 1.001.331 1.751zM17.766 10.207h-.943l-.516 2.648h.838c.557 0 .971-.105 1.242-.314.272-.21.455-.559.551-1.049.092-.47.049-.802-.125-.995s-.524-.29-1.047-.29z"/></svg><span>PHP</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><span>Git / LFS</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg><span>GitLab</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.655 15.631l-1.268.353c.11.32.2.893.2 1.665v3.795h1.421v-4.015c.265-.32.552-.474.86-.474.156 0 .277.033.409.11l.386-1.312a1.05 1.05 0 00-.53-.122 1.22 1.22 0 00-.463.09c-.265.131-.596.43-.805.715 0-.32-.077-.573-.21-.805zM5.76 13.757h-.154v7.676h1.477v-3.398h1.864v-1.268H7.082v-1.764H9.41l.088-.673c-1.4-.1-2.668-.32-3.738-.573zm-3.452 8.7l.684.796c.662-.265 1.49-.86 1.71-1.81.077-.308.1-.506.1-1.51v-6.165H3.308v6.33c0 .828-.032 1.136-.142 1.423-.144.32-.486.695-.86.938zm13.422-3.892c0 1.346-.264 1.92-.871 1.92a.782.782 0 01-.717-.464c-.11-.286-.176-.773-.176-1.434 0-.563.055-.96.143-1.268.11-.353.386-.574.728-.574.254 0 .474.11.606.298.199.265.287.76.287 1.522zm.87 2.206c.465-.551.674-1.225.674-2.195 0-.916-.187-1.544-.617-2.073-.464-.574-1.06-.85-1.831-.85-1.456 0-2.426 1.18-2.426 2.967 0 1.787.96 2.934 2.426 2.934.827.01 1.367-.297 1.775-.783zm4.038-3.177c0 .52-.31.805-.86.805-.497 0-.828-.23-.828-.805 0-.529.31-.838.838-.838.53 0 .85.31.85.838zm2.503-1.213l-.585-.937c-.33.31-.727.485-1.113.485-.177 0-.276-.022-.662-.12a3.282 3.282 0 00-.97-.145c-1.38 0-2.272.75-2.272 1.92 0 .837.375 1.367 1.158 1.576-.32.077-.662.243-.816.43a.79.79 0 00-.166.52c0 .176.044.33.11.463a.68.68 0 00.31.275c.253.1.66.166 1.29.177.33 0 .529.01.595.01.386.023.584.09.739.166.143.089.253.287.253.508 0 .22-.132.44-.341.573-.188.132-.497.188-.894.188-.65 0-1.014-.243-1.014-.695 0-.2.022-.243.066-.364h-1.301c-.055.11-.122.265-.122.573 0 .386.144.717.442 1.004.485.474 1.279.606 2.04.606.838 0 1.654-.198 2.128-.727.298-.331.43-.695.43-1.17 0-.507-.143-.893-.463-1.212-.375-.364-.805-.497-1.632-.508l-.761-.01c-.143 0-.232-.056-.232-.133 0-.154.199-.288.563-.464.11.01.143.01.21.01 1.146 0 1.984-.705 1.984-1.686 0-.375-.11-.662-.32-.927.177.022.232.033.364.033.375 0 .673-.12.982-.419zM5.384 7.085c-1.764.43-2.966 1.279-2.966 2.25 0 .606.463 1.157 1.224 1.587a2.155 2.155 0 01-.353-1.157c.01-1.004.794-1.941 2.095-2.68zM24 10.889c0-.64-.397-1.224-1.059-1.709.055.2.1.397.1.596 0 1.82-2.548 3.385-6.165 4.036.408.044.827.066 1.268.066 3.23-.01 5.856-1.345 5.856-2.989zm-2.084-.992c0-.673-.574-1.29-1.555-1.798.23.276.353.574.353.883 0 1.62-3.44 2.933-7.698 2.933-4.246 0-7.698-1.312-7.698-2.933 0-.21.055-.408.165-.596-.683.452-1.07.97-1.07 1.522 0 1.753 3.916 3.176 8.747 3.176 4.83 0 8.756-1.445 8.756-3.187zM18.1 9.81c-1.786 1.147-7.279 1.588-9.639.11-1.853-1.158-1.213-3-6.518-7.036-.694-.53.133-1.092.651-.728.518.364.044.453 1.092 1.5 2.117 2.118 2.095.21 2.426.938.706 1.51 2.25 3.032 2.25 3.032 1.555 1.015 2.79 1.235 5.084-.32 1.456-.981.86 1.566 4.423-.275 1.3-.673 1.246-.22 2.569-2.063.55-.76 1.6.585.408.772-.474.078-1.28.596-1.621 1.412-.496 1.224-.287 2.128-1.125 2.658zM8.196 6.7c-.44-.199-.904-.95-1.08-1.246.496-.486.297-1.29.01-1.732-.275-.44-.617-.32-.98-.727-.376-.41.142-1.467.617-.651 1.775 3.055 2.944 1.786 4.39 1.599 1.39-.177 2.624.584 3-1.566.065-.353.407-.43.44.143.033.585.254 1.996 1.015 2.173.76.187 1.378-.177 1.555-.375.176-.2.275-.177.353.33.077.497.275 1.192 1.345.42 2.195-1.566 1.566-2.173 2.426-2.58.485-.232 1.257.518.144 1.08-1.588.805-1.754 1.797-2.757 2.426-1.688 1.059-1.17.044-3.882-.342-1.048-.143-1.38 1.015-2.195.684-1.864-.772-3.177-.618-4.4.364zm5.879-5.657c.066.463.143.452.309.485.165.044.375-.22.375-.463.01-.254-.11-.408-.353-.397-.254.01-.342.132-.331.375zm8.16.827c.2.187.728.066.85-.078.32-.352.33-.562.165-.805-.165-.231-.507-.198-.85.056-.341.253-.275.727-.164.827zm-.143 2.338c-.165.22-.176.386-.055.507.132.132.397.242.585.1.187-.155.187-.376.033-.563-.166-.2-.386-.2-.563-.044zM5.352 1.45c.253.077.374.32.584.044.11-.133.12-.32-.023-.52-.088-.12-.507-.21-.683-.032-.177.177-.01.464.121.508zM.178 1.295c.463.287.76.717 1.114.33.121-.131.264-.363.01-.826C1.117.457.511.325.301.457c-.22.12-.485.618-.121.838zM4.447 3.49c.143.154.397.143.551.055.144-.088.121-.32-.022-.518-.088-.122-.353-.188-.53 0-.176.187-.098.352 0 .463z"/></svg><span>Artifactory</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.4568 20.5995c0 .5118-.4275.9032-1.2103.9032-.4938 0-.9454-.1565-1.2465-.4516l.289-.4577c.2048.2109.6082.4095.9876.4095.3794 0 .572-.1385.572-.3553 0-.2528-.307-.3432-.6624-.4215-.4997-.1083-1.0959-.2408-1.0959-.8912 0-.4756.4095-.8851 1.1441-.8851.4938 0 .8672.1745 1.1321.4095l-.265.4455c-.1745-.1987-.4998-.3492-.861-.3492-.3313 0-.542.1204-.542.3251 0 .2228.289.301.6323.3794.5058.1084 1.126.253 1.126.9394zm3.3115-.6263c0 .8371-.566 1.5295-1.4994 1.5295-.9214 0-1.4934-.6924-1.4934-1.5295 0-.831.572-1.5235 1.4934-1.5235.9334 0 1.4994.6926 1.4994 1.5235zm-.6564 0c0-.5118-.3011-.9634-.843-.9634-.536 0-.837.4516-.837.9634 0 .5179.301.9695.837.9695.5419 0 .843-.4516.843-.9695zm2.8117-1.5234c-.4577 0-.831.2408-1.0236.4696v-.3974h-.6323v2.9085H6.9v-2.0294c.1445-.1986.4215-.3913.7467-.3913.3553 0 .584.1505.584.6021v1.8186h.6323v-2.0474c0-.5962-.313-.9333-.9394-.9333zm4.0744 1.0537v1.927h-.6323v-.3132c-.2168.247-.554.3855-.9393.3855-.4757 0-1.0117-.3192-1.0117-.9635 0-.6685.536-.9454 1.0117-.9454.3913 0 .7286.1264.9393.3733v-.4336c0-.3371-.2769-.5419-.6804-.5419-.3251 0-.6082.1204-.861.3673l-.259-.4396c.3372-.3192.7587-.4697 1.2224-.4697.6443 0 1.2103.271 1.2103 1.0538zm-.6323.825c-.1444-.1987-.4154-.3011-.6924-.3011-.3553 0-.6203.2048-.6203.524 0 .313.265.5178.6203.5178.277 0 .548-.1024.6924-.3011v-.4395zm2.487.6142c-.1806 0-.277-.1445-.277-.3432V19.076h.5902v-.554h-.5902v-.7949h-.6322v.7949h-.4817v.554h.4817v1.68c0 .4817.259.7468.7467.7468.295 0 .4817-.0783.5961-.1867l-.1505-.4757c-.0482.0541-.1626.1023-.283.1023zm2.1175-.2409-.8491-2.1798h-.6744l1.1923 2.9446-.1445.3313c-.0843.1926-.2169.2528-.4155.2528-.0722 0-.1746-.018-.241-.0481l-.0962.566c.0903.0241.265.0422.3552.0422.4517-.006.801-.1626.9997-.6564l1.403-3.4324h-.6804l-.849 2.1798zm4.6887-.7286c0 .9575-.536 1.5295-1.2887 1.5295-.3674 0-.6986-.1626-.9334-.4757v1.5115h-.6323V18.522h.6323v.3974c.2168-.289.554-.4697.9334-.4697.7527 0 1.2887.566 1.2887 1.5235zm-.6565 0c0-.56-.3191-.9634-.819-.9634-.295 0-.608.1746-.7466.3913v1.1502c.1385.2108.4516.3914.7467.3914.4998 0 .819-.4034.819-.9695zM24 20.184h-2.2462c.0483.4396.3794.8009.9274.8009.283 0 .6203-.1144.825-.3192l.289.4155c-.289.277-.7165.4215-1.1802.4215-.8732 0-1.5234-.6081-1.5234-1.5295 0-.843.6141-1.5234 1.4752-1.5234.8732 0 1.4332.6684 1.4332 1.5836v.1506zm-.6142-.4457c-.012-.3432-.247-.7707-.819-.7707-.542 0-.7888.4155-.819.7707h1.638zm-5.4338-8.0399L12 15.1348l-5.952-3.4364V4.8256L12 1.3892l5.952 3.4364v6.8728zm-1.7072-5.8871L12 3.3607 7.7553 5.8113v4.9014L12 13.1635l4.2448-2.4506V5.8112z"/></svg><span>Nexus</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span>ECR / S3</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.19 2.38a9.344 9.344 0 0 0-9.234 6.893c.053-.02-.055.013 0 0-3.875 2.551-3.922 8.11-.247 10.941l.006-.007-.007.03a6.717 6.717 0 0 0 4.077 1.356h5.173l.03.03h5.192c6.687.053 9.376-8.605 3.835-12.35a9.365 9.365 0 0 0-2.821-4.552l-.043.043.006-.05A9.344 9.344 0 0 0 12.19 2.38zm-.358 4.146c1.244-.04 2.518.368 3.486 1.15a5.186 5.186 0 0 1 1.862 4.078v.518c3.53-.07 3.53 5.262 0 5.193h-5.193l-.008.009v-.04H6.785a2.59 2.59 0 0 1-1.067-.23h.001a2.597 2.597 0 1 1 3.437-3.437l3.013-3.012A6.747 6.747 0 0 0 8.11 8.24c.018-.01.04-.026.054-.023a5.186 5.186 0 0 1 3.67-1.69z"/></svg><span>Artifact Reg.</span></div>
+        <div class="logo"><svg class="li" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span>Azure ACR</span></div>
+      </div>
+      <div class="logo-foot">Plus Cloudsmith, Conan, and other HTTP-delivered immutable assets.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE PROBLEM -->
+<section><div class="wrap">
+  <div class="sec-head center">
+    <span class="eyebrow">The problem</span>
+    <h2>Modern software delivery no longer runs at human speed.</h2>
+    <p class="lead">CI/CD pipelines, Kubernetes clusters, build farms, AI agents, and GPU workloads pull dependencies, containers, source, and model assets continuously. Every install, container pull, and dependency update adds latency, saturates backends, and runs up cloud egress. The more concurrency and the larger the artifacts, the more pressure lands on the registries underneath.</p>
+  </div>
+  <div class="cards-3">
+    <div class="card">
+      <div class="card-media"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B142E"/><stop offset="1" stop-color="#102a63"/></linearGradient><linearGradient id="barlo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0763ED"/><stop offset="1" stop-color="#33A3FF"/></linearGradient><linearGradient id="barhi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A0CC29"/><stop offset="1" stop-color="#B4E52E"/></linearGradient><filter id="glow1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs><rect width="320" height="180" fill="url(#bg1)"/><rect x="232" y="71" width="13" height="97" rx="2" fill="#B4E52E" filter="url(#glow1)" opacity="0.5"/><rect x="253" y="63" width="13" height="105" rx="2" fill="#B4E52E" filter="url(#glow1)" opacity="0.5"/><rect x="274" y="52" width="13" height="116" rx="2" fill="#B4E52E" filter="url(#glow1)" opacity="0.5"/><rect x="295" y="41" width="13" height="127" rx="2" fill="#B4E52E" filter="url(#glow1)" opacity="0.5"/><rect x="22" y="150" width="13" height="18" rx="2" fill="url(#barlo)"/><rect x="43" y="142" width="13" height="26" rx="2" fill="url(#barlo)"/><rect x="64" y="128" width="13" height="40" rx="2" fill="url(#barlo)"/><rect x="85" y="125" width="13" height="43" rx="2" fill="url(#barlo)"/><rect x="106" y="112" width="13" height="56" rx="2" fill="url(#barlo)"/><rect x="127" y="106" width="13" height="62" rx="2" fill="url(#barlo)"/><rect x="148" y="101" width="13" height="67" rx="2" fill="url(#barlo)"/><rect x="169" y="89" width="13" height="79" rx="2" fill="url(#barlo)"/><rect x="190" y="86" width="13" height="82" rx="2" fill="url(#barlo)"/><rect x="211" y="75" width="13" height="93" rx="2" fill="url(#barlo)"/><rect x="232" y="71" width="13" height="97" rx="2" fill="url(#barhi)"/><rect x="253" y="63" width="13" height="105" rx="2" fill="url(#barhi)"/><rect x="274" y="52" width="13" height="116" rx="2" fill="url(#barhi)"/><rect x="295" y="41" width="13" height="127" rx="2" fill="url(#barhi)"/><line x1="14" y1="44" x2="308" y2="44" stroke="#B4E52E" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="5 4"/><text x="16" y="37" fill="#B4E52E" fill-opacity="0.8" font-family="monospace" font-size="9" letter-spacing="1.5">CAPACITY</text></svg></div>
+      <div class="card-body">
+        <h3>Repositories saturate under load</h3>
+        <p>Backend, egress, and rate limits make dependency resolution a bottleneck.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-media"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B142E"/><stop offset="1" stop-color="#0d1f4d"/></linearGradient><linearGradient id="fill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33A3FF" stop-opacity="0.55"/><stop offset="1" stop-color="#33A3FF" stop-opacity="0"/></linearGradient><filter id="glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter></defs><rect width="320" height="180" fill="url(#bg2)"/><line x1="0" y1="60" x2="320" y2="60" stroke="#ffffff" stroke-opacity="0.05"/><line x1="0" y1="100" x2="320" y2="100" stroke="#ffffff" stroke-opacity="0.05"/><line x1="0" y1="140" x2="320" y2="140" stroke="#ffffff" stroke-opacity="0.05"/><polygon points="0,180 0,150 40,142 80,132 120,118 160,100 200,78 240,54 280,34 320,20 320,180" fill="url(#fill2)"/><polyline points="0,150 40,142 80,132 120,118 160,100 200,78 240,54 280,34 320,20" fill="none" stroke="#B4E52E" stroke-width="2.4" filter="url(#glow2)" opacity="0.7"/><polyline points="0,150 40,142 80,132 120,118 160,100 200,78 240,54 280,34 320,20" fill="none" stroke="#B4E52E" stroke-width="2.2"/><circle cx="320" cy="20" r="4.5" fill="#B4E52E"/><text x="16" y="28" fill="#ffffff" fill-opacity="0.55" font-family="monospace" font-size="9" letter-spacing="1.5">$ / TRAFFIC</text></svg></div>
+      <div class="card-body">
+        <h3>Costs scale with traffic</h3>
+        <p>Repeated downloads and repository expansion grow spend, not delivery speed.</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-media"><svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bg3" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#102a63"/><stop offset="1" stop-color="#0B142E"/></radialGradient><filter id="glow3" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2"/></filter></defs><rect width="320" height="180" fill="url(#bg3)"/><g><circle cx="18" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="20" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="35" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="50" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="65" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="80" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="95" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="110" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="125" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="154" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="188" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="205" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="222" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="140" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="18" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="35" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="52" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="69" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="86" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="103" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="120" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="137" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="171" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="239" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="256" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="273" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="290" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/><circle cx="307" cy="155" r="1.4" fill="#9DB6E8" opacity="0.13"/></g><line x1="60" y1="60" x2="120" y2="108" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="120" y1="108" x2="190" y2="52" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="190" y1="52" x2="280" y2="72" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="120" y1="108" x2="232" y2="120" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="232" y1="120" x2="280" y2="72" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="60" y1="60" x2="96" y2="140" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="190" y1="52" x2="258" y2="40" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><line x1="280" y1="72" x2="258" y2="40" stroke="#33A3FF" stroke-opacity="0.28" stroke-width="1"/><circle cx="60" cy="60" r="6.5" fill="#B4E52E" filter="url(#glow3)" opacity="0.6"/><circle cx="60" cy="60" r="3.2" fill="#B4E52E"/><circle cx="120" cy="108" r="6.5" fill="#33A3FF" filter="url(#glow3)" opacity="0.6"/><circle cx="120" cy="108" r="3.2" fill="#33A3FF"/><circle cx="190" cy="52" r="6.5" fill="#33A3FF" filter="url(#glow3)" opacity="0.6"/><circle cx="190" cy="52" r="3.2" fill="#33A3FF"/><circle cx="232" cy="120" r="6.5" fill="#B4E52E" filter="url(#glow3)" opacity="0.6"/><circle cx="232" cy="120" r="3.2" fill="#B4E52E"/><circle cx="280" cy="72" r="6.5" fill="#33A3FF" filter="url(#glow3)" opacity="0.6"/><circle cx="280" cy="72" r="3.2" fill="#33A3FF"/><circle cx="96" cy="140" r="6.5" fill="#33A3FF" filter="url(#glow3)" opacity="0.6"/><circle cx="96" cy="140" r="3.2" fill="#33A3FF"/><circle cx="258" cy="40" r="6.5" fill="#B4E52E" filter="url(#glow3)" opacity="0.6"/><circle cx="258" cy="40" r="3.2" fill="#B4E52E"/></svg></div>
+      <div class="card-body">
+        <h3>Distributed teams hit different walls</h3>
+        <p>Developers, runners, and clusters each hit their own latency and lock-in.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- WHY ORCA -->
+<section class="dark" id="why"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:26px">
+    <span class="eyebrow lime">Why Orca</span>
+    <h2>Vendor-neutral performance, control, and resilience.</h2>
+    <p class="lead">The usual answer to artifact pressure is to scale the infrastructure underneath it: bigger Artifactory or Nexus, more backend, more egress, higher upstream bills every year. Orca takes a different position. It sits in front of the registries you already run as a single, vendor-neutral access layer, so performance scales without the systems behind it, and control and resilience stay with you, not your repository vendor.</p>
+  </div>
+
+  <div class="subhead"><h3>The difference is where the work happens.</h3></div>
+  <p class="sub-body">Scaling the repository moves the bottleneck and grows the bill. Caching at the point of consumption removes the bottleneck and leaves your upstream spend where it is.</p>
+
+  <div class="compare">
+    <div class="cmp cmp-a">
+      <div class="who"><span class="dot" style="width:9px;height:9px;border-radius:50%;background:var(--lime);display:inline-block"></span>Varnish Virtual Registry</div>
+      <div class="ttl">Accelerate at the point of consumption</div>
+      <ul class="steps">
+        <li><span class="n">01</span> Artifact requested</li>
+        <li><span class="n">02</span> Cache lookup <span class="point">Acceleration point</span></li>
+        <li><span class="n">03</span> Served from cache, or routed and fetched once</li>
+        <li><span class="n">04</span> Backend offloaded, request coalesced</li>
+      </ul>
+      <span class="tag tag-green">Performance scales, upstream spend doesn't</span>
+      <div class="cmp-pillars">
+        <div><span class="pl">Performance</span> Builds finish faster; repeated pulls come from cache, not the backend.</div>
+        <div><span class="pl">Control</span> One vendor-neutral layer across every source, auth preserved, no lock-in.</div>
+        <div><span class="pl">Resilience</span> Cached artifacts keep serving through slowdowns, outages, and migrations.</div>
+      </div>
+    </div>
+    <div class="cmp cmp-b">
+      <div class="who">Scaling the repository</div>
+      <div class="ttl">Absorb load at the origin</div>
+      <ul class="steps">
+        <li><span class="n">01</span> Artifact requested</li>
+        <li><span class="n">02</span> Request reaches the repository <span class="point">Load point</span></li>
+        <li><span class="n">03</span> Backend resolves and serves every time</li>
+        <li><span class="n">04</span> Capacity, egress, and cost grow with traffic</li>
+      </ul>
+      <span class="tag tag-amber">Cost scales with traffic</span>
+      <p class="note">Expanding the repository handles more load, but every pull still hits the backend, so latency, egress, and spend keep rising with demand.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ARCHITECTURE DIAGRAM -->
+<section id="architecture"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:18px">
+    <span class="eyebrow">Architecture</span>
+    <h2>Where Orca sits in your stack</h2>
+    <p class="lead">One acceleration layer between every registry you pull from and everything that pulls from it: CI, CD, and developers.</p>
+  </div>
+  <div class="arch-wrap"><svg viewBox="0 0 1040 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sources flow through Varnish Virtual Registry to consumers"><style>.t{font-family:var(--sans);font-size:15px;font-weight:600;fill:var(--ink)}.s{font-family:var(--sans);font-size:11.5px;fill:var(--body)}.z{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;fill:var(--blue-eyebrow)}.vt{font-family:var(--sans);font-size:16px;font-weight:600;fill:#fff}.vs{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;fill:var(--lime)}.vf{font-family:var(--sans);font-size:13px;fill:rgba(255,255,255,.92)}</style><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0l6 3-6 3z" fill="var(--blue-eyebrow)" opacity="0.55"/></marker></defs><text x="148.0" y="24" text-anchor="middle" class="z">SOURCES</text><text x="520.0" y="24" text-anchor="middle" class="z">ACCELERATION LAYER</text><text x="892.0" y="24" text-anchor="middle" class="z">CONSUMERS</text><path d="M272 103.0 C 317 103.0, 355 150, 396 150" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M272 239.0 C 317 239.0, 355 239, 396 239" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M272 375.0 C 317 375.0, 355 328, 396 328" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 150 C 685 150, 723 103.0, 764 103.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 239 C 685 239, 723 239.0, 764 239.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><path d="M640 328 C 685 328, 723 375.0, 764 375.0" fill="none" stroke="var(--blue-eyebrow)" stroke-width="1.4" opacity="0.5" marker-end="url(#ah)"/><rect x="24" y="44" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,66) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z M3.3 7 12 12l8.7-5 M12 22V12"/></g><text x="70" y="79" class="t">Public registries</text><text x="44" y="106" class="s">Docker · npm · PyPI</text><text x="44" y="125" class="s">Go · Maven · Cargo</text><rect x="24" y="180" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,202) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z M8 9V6a4 4 0 0 1 8 0v3"/></g><text x="70" y="215" class="t">Private repositories</text><text x="44" y="242" class="s">JFrog · Sonatype Nexus</text><text x="44" y="261" class="s">Cloudsmith · Harbor</text><rect x="24" y="316" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(44,338) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12 M18 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M15 9a9 9 0 0 1-9 9"/></g><text x="70" y="351" class="t">Source code</text><text x="44" y="378" class="s">GitHub · GitLab</text><rect x="768" y="44" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,66) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M9 9h6v6H9z M9 2v2 M15 2v2 M9 20v2 M15 20v2 M20 9h2 M20 14h2 M2 9h2 M2 14h2"/></g><text x="814" y="79" class="t">CI workers</text><text x="788" y="106" class="s">GitHub Actions · GitLab CI</text><text x="788" y="125" class="s">CircleCI</text><rect x="768" y="180" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,202) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3 M7 8l5-5 5 5 M5 21h14"/></g><text x="814" y="215" class="t">CD workers</text><text x="788" y="242" class="s">Argo CD · Flux CD</text><text x="788" y="261" class="s">Octopus Deploy</text><rect x="768" y="316" width="248" height="118" rx="14" fill="#fff" stroke="var(--line)"/><g transform="translate(788,338) scale(0.750)" fill="none" stroke="var(--blue-eyebrow)" stroke-width="2.13" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21a7 7 0 0 0-14 0 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8"/></g><text x="814" y="351" class="t">Developers</text><text x="788" y="378" class="s">Local builds and IDEs</text><rect x="400" y="44" width="240" height="390" rx="16" fill="var(--navy)"/><rect x="400" y="44" width="240" height="4" rx="2" fill="var(--lime)"/><circle cx="520.0" cy="92" r="17" fill="var(--lime)"/><circle cx="513.0" cy="96" r="2.5" fill="var(--navy)"/><circle cx="520.0" cy="92" r="2.5" fill="var(--navy)"/><circle cx="527.0" cy="88" r="2.5" fill="var(--navy)"/><text x="520.0" y="138" text-anchor="middle" class="vt">Varnish Virtual</text><text x="520.0" y="158" text-anchor="middle" class="vt">Registry</text><text x="520.0" y="180" text-anchor="middle" class="vs">ONE CACHE FOR EVERY REGISTRY</text><line x1="424" y1="198" x2="616" y2="198" stroke="rgba(255,255,255,.16)"/><g transform="translate(426,214) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></g><text x="454" y="228" class="vf">Accelerate access</text><g transform="translate(426,258) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12 M13 5l3 3-3 3 M20 16H8 M11 13l-3 3 3 3"/></g><text x="454" y="272" class="vf">Route intelligently</text><g transform="translate(426,302) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4"/></g><text x="454" y="316" class="vf">Preserve authentication</text><g transform="translate(426,346) scale(0.750)" fill="none" stroke="var(--lime)" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0 0-9h-1.4A7 7 0 1 0 4 15.5"/></g><text x="454" y="360" class="vf">Serve during outages</text></svg></div>
+</div></section>
+
+<!-- CUSTOMER PERSPECTIVE -->
+<section style="background:var(--surface-2)"><div class="wrap">
+  <div class="quote-card">
+    <div class="qm">&rdquo;</div>
+    <span class="eyebrow">Customer perspective</span>
+    <blockquote style="font-size:22px">&ldquo;Varnish has allowed our on-prem Universal Repository deployments to support workloads from our large in-house compute farm which support our quants who run huge batch jobs. It has also allowed us to improve performance of PyPI and NuGet repos and replace our use of httpd to load balance between repository servers with a single Varnish Layer.&rdquo;</blockquote>
+    <div class="by">Technology and research firm</div>
+    <div class="role">Compute platform &amp; build infrastructure</div>
+  </div>
+</div></section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities"><div class="wrap">
+  <div class="sec-head" style="margin-bottom:18px">
+    <span class="eyebrow">Capabilities</span>
+    <h2>What Virtual Registry does</h2>
+  </div>
+
+  <div class="how-grid" style="align-items:center;margin-bottom:6px">
+    <div class="terminal">
+      <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="lbl">usage — bash</span></div>
+<pre><span class="c"># Pull a Docker image through Orca</span>
+$ docker pull docker.localhost/library/ubuntu
+
+<span class="c"># Install an npm package through Orca</span>
+$ npm install express --registry=http://npmjs.localhost
+
+<span class="c"># Resolve Go modules through Orca</span>
+$ GOPROXY=http://go.localhost go mod tidy
+
+<span class="g">cache HIT</span>   library/ubuntu        served from cache
+<span class="m">coalesced</span>   3 concurrent pulls →  1 upstream fetch
+backend     origin requests       offloaded</pre>
+    </div>
+    <div class="how-intro">
+      <h3>A single cache in front of every registry</h3>
+      <p>Point your package managers and clients at an Orca endpoint and it does the rest: a cache lookup, a single upstream fetch, and repeated pulls served without touching the origin.</p>
+    </div>
+  </div>
+
+
+  <div class="cap">
+    <div class="num">01</div>
+    <div>
+      <h3>Artifact-aware acceleration</h3>
+      <p>Caches container layers, package files, binaries, Git LFS objects, and model artifacts, while keeping metadata, manifests, and indexes fresh with revalidation.</p>
+    </div>
+    <div class="cap-detail">
+      <div class="row"><span class="k">Request coalescing</span> concurrent pulls served from a single upstream fetch</div>
+      <div class="row"><span class="k">Persistent caching</span> frequently used artifacts survive restarts and infrastructure events</div>
+    </div>
+  </div>
+
+  <div class="cap">
+    <div class="num">02</div>
+    <div>
+      <h3>Multi-registry routing and virtualization</h3>
+      <p>Presents your repositories, registries, object stores, and cloud artifact services through one logical endpoint.</p>
+    </div>
+    <div class="cap-code">
+<span class="c"># config.yaml</span><br>
+registries: [dockerhub, ghcr, npmjs, go, maven, pypi]<br>
+remotes routed by <span class="g">declarative rules</span>
+    </div>
+  </div>
+
+  <div class="cap">
+    <div class="num">03</div>
+    <div>
+      <h3>Authentication-preserving private caching</h3>
+      <p>Accelerates private artifact traffic without bypassing registry security.</p>
+      <p class="cap-pair"><span>Pairs with</span> Artifact Firewall for request-time package policy</p>
+    </div>
+    <div class="cap-detail">
+      <div class="row"><span class="k">Preserves access</span> requests validated against upstream auth before serving</div>
+      <div class="row"><span class="k">Shared efficiency</span> approved users share cached private artifacts, no per-user duplication</div>
+    </div>
+  </div>
+
+  <div class="cap">
+    <div class="num">04</div>
+    <div>
+      <h3>Operational visibility and flexible deployment</h3>
+      <p>Built for platform teams running distributed delivery infrastructure.</p>
+    </div>
+    <div class="cap-detail">
+      <div class="row"><span class="k">OpenTelemetry</span> logs, metrics, and traces for hit rate, latency, and backend load</div>
+      <div class="row"><span class="k">Runs anywhere</span> container, Kubernetes with Helm, or Linux package</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- USE CASES -->
+<section style="background:var(--surface-2)" id="use-cases"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Use cases</span>
+    <h2>Where Virtual Registry pays off</h2>
+    <p class="lead">Reach for Orca wherever repeated artifact traffic is slowing builds, loading origins, or running up cost across distributed software delivery.</p>
+  </div>
+  <div class="cards-6">
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg></div><h3>Accelerate CI/CD dependency fetches</h3><p>Serve packages, containers, and modules from cache so runners stop waiting on upstream registries.</p></div>
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg></div><h3>Shield origins during outages and migrations</h3><p>Keep serving cached artifacts when registries, object stores, or networks are slow, overloaded, or being moved.</p></div>
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1" /><rect x="3" y="10" width="18" height="12" rx="2" /><path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></div><h3>Cache private artifacts without duplication</h3><p>Let approved users and runners share cached private binaries while upstream access controls stay intact.</p></div>
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></div><h3>Serve multi-region build infrastructure</h3><p>Put a cache close to every region, runner, and cluster without centering delivery on one vendor.</p></div>
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5" /><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" /><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5" /><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77" /><path d="M18 18a4 4 0 0 0 2-7.464" /><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517" /><path d="M6 18a4 4 0 0 1-2-7.464" /><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77" /></svg></div><h3>Feed AI and model workloads</h3><p>Shield object storage and accelerate both model delivery and the build and packaging of models themselves.</p></div>
+    <div class="uc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4a1 1 0 0 1 1-1" /><path d="M15 10a1 1 0 0 1-1-1" /><path d="M21 4a1 1 0 0 0-1-1" /><path d="M21 9a1 1 0 0 1-1 1" /><path d="m3 7 3 3 3-3" /><path d="M6 10V5a2 2 0 0 1 2-2h2" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg></div><h3>Replace fragile cache workarounds</h3><p>Swap brittle NGINX, Squid, or httpd proxies for a purpose-built, artifact-aware acceleration layer.</p></div>
+  </div>
+</div></section>
+
+<!-- RESULTS (dark) -->
+<section class="dark" id="results"><div class="wrap">
+  <div class="sec-head center">
+    <span class="eyebrow lime">Results</span>
+    <h2>Proven in production</h2>
+    <p class="lead">Across distributed CI/CD, multi-region build infrastructure, and compute-heavy environments, teams use Orca to cut backend load and cost while builds get faster and more reliable.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">90%+</div><div class="l">Reduced backend repo traffic</div></div>
+    <div class="stat"><div class="v">70%+</div><div class="l">Reduced Git requests</div></div>
+    <div class="stat"><div class="v">50%+</div><div class="l">Reduced server load</div></div>
+    <div class="stat"><div class="v">40%+</div><div class="l">Faster dependency resolution</div></div>
+  </div>
+  <div class="framing2">
+    <div><div class="f-top">Quantifiable performance improvements</div><div class="f-em">Weeks of developer time saved</div></div>
+    <div><div class="f-top">Immediate OPEX reduction</div><div class="f-em">Rapid, demonstrable ROI</div></div>
+  </div>
+</div></section>
+
+<!-- GET STARTED -->
+<section style="background:var(--surface-2)" id="get-started"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Get started</span>
+    <h2>Start your free trial in minutes</h2>
+    <p class="lead">Get full Orca Premium free for 30 days. Request your license, install Orca on your platform, point a client at it, and follow a tutorial to see the acceleration on your own traffic.</p>
+  </div>
+
+  <div class="stepper">
+    <div class="step-tabs">
+      <button class="step-tab active" data-step="gs1"><span class="sn">1</span> Request your trial</button>
+      <button class="step-tab" data-step="gs2"><span class="sn">2</span> Install</button>
+      <button class="step-tab" data-step="gs3"><span class="sn">3</span> Configure</button>
+      <button class="step-tab" data-step="gs4"><span class="sn">4</span> Point clients</button>
+      <button class="step-tab" data-step="gs5"><span class="sn">5</span> Tutorials</button>
+    </div>
+
+    <div class="step-panel active" id="gs1">
+      <h3>Request your trial</h3>
+      <p>Enter your details and your 30-day Orca Premium license file arrives in your inbox. No sales call required.</p>
+      <form class="trial-form" onsubmit="return false">
+        <div class="fields">
+          <div>
+            <label for="tf-first">First name</label>
+            <input id="tf-first" type="text" autocomplete="given-name" placeholder="First name">
+          </div>
+          <div>
+            <label for="tf-last">Last name</label>
+            <input id="tf-last" type="text" autocomplete="family-name" placeholder="Last name">
+          </div>
+          <div class="full">
+            <label for="tf-company">Company name<span class="req">*</span></label>
+            <input id="tf-company" type="text" autocomplete="organization" placeholder="Company name" required>
+          </div>
+          <div class="full">
+            <label for="tf-email">Business email<span class="req">*</span></label>
+            <input id="tf-email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="consent">
+          <input id="tf-consent" type="checkbox">
+          <span>Varnish Software may use your contact details to send you product updates, invitations to events, and special offers. You can unsubscribe at any time. You will find more detailed information in our <a href="https://www.varnish-software.com/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+        </div>
+        <div class="recaptcha-badge">
+          <span class="rc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v4h-4"/></svg></span>
+          <span>Protected by reCAPTCHA<br><span class="rc-sub">Privacy &middot; Terms</span></span>
+        </div>
+        <div class="submit-row"><button type="submit" class="btn btn-lime">Start your free trial</button></div>
+      </form>
+    </div>
+
+    <div class="step-panel" id="gs2">
+      <h3>Install Orca</h3>
+      <p>Deploy Orca on the platform that fits your environment. Choose your installation method:</p>
+      <div class="tabs" data-tabs="install">
+        <button class="tab active" data-t="d-docker">Docker</button>
+        <button class="tab" data-t="d-k8s">Kubernetes (Helm)</button>
+        <button class="tab" data-t="d-deb">DEB</button>
+        <button class="tab" data-t="d-rpm">RPM</button>
+      </div>
+            <div class="tab-panel active" id="d-docker">
+        <p class="cmd-label">Pull in the Docker image:</p>
+        <div class="codeblock">docker pull varnish/orca</div>
+        <p class="cmd-label">Run with the standard configuration:</p>
+        <div class="codeblock">docker run --rm -p 80:80 --name orca varnish/orca</div>
+        <p class="cmd-label">Run with a custom configuration file mounted in:</p>
+        <div class="codeblock">docker run --rm -p 80:80 --name orca \<br>&nbsp;&nbsp;-v $(pwd)/config.yaml:/app/config.yaml:ro \<br>&nbsp;&nbsp;varnish/orca --config /app/config.yaml</div>
+        <p class="tab-ref"><a href="https://hub.docker.com/r/varnish/orca" target="_blank" rel="noopener">varnish/orca on Docker Hub ↗</a><a href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Documentation ↗</a></p>
+      </div>
+      <div class="tab-panel" id="d-k8s">
+        <p class="cmd-label">Create a values.yaml file:</p>
+        <div class="codeblock"><span class="c"># values.yaml</span><br>orca:<br>&nbsp;&nbsp;varnish:<br>&nbsp;&nbsp;&nbsp;&nbsp;http:<br>&nbsp;&nbsp;&nbsp;&nbsp;- port: 80<br>&nbsp;&nbsp;virtual_registry:<br>&nbsp;&nbsp;&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;&nbsp;&nbsp;- name: dockerhub<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://docker.io<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://mirror.gcr.io<br>&nbsp;&nbsp;&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br><span class="c">&nbsp;&nbsp;&nbsp;&nbsp;# quay, ghcr, k8s, go, github, gitlab, …</span></div>
+        <p class="cmd-label">Install the Helm chart:</p>
+        <div class="codeblock">helm install varnish-orca -f values.yaml oci://docker.io/varnish/orca-chart</div>
+        <p class="cmd-label">Get the address of the Orca service:</p>
+        <div class="codeblock">kubectl get svc varnish-orca-orca-chart</div>
+        <p class="tab-ref"><a href="https://hub.docker.com/r/varnish/orca-chart" target="_blank" rel="noopener">orca-chart on Docker Hub ↗</a><a href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Documentation ↗</a></p>
+      </div>
+      <div class="tab-panel" id="d-deb">
+        <p class="cmd-label">Update the package list:</p>
+        <div class="codeblock">sudo apt-get update</div>
+        <p class="cmd-label">Configure the package registry (Debian / Ubuntu):</p>
+        <div class="codeblock">curl -s https://packagecloud.io/install/repositories/varnishplus/60-enterprise/script.deb.sh | sudo bash</div>
+        <p class="cmd-label">Install Varnish Supervisor:</p>
+        <div class="codeblock">sudo apt-get install -y varnish-supervisor</div>
+        <p class="cmd-label">Configure the virtual_registry section, then restart:</p>
+        <div class="codeblock">sudo vim /etc/varnish-supervisor/default.yaml<br>sudo systemctl restart varnish-supervisor</div>
+        <p class="tab-ref"><a href="https://packagecloud.io/app/varnishplus/60-enterprise/search?q=supervisor&amp;filter=deb" target="_blank" rel="noopener">DEB packages on packagecloud ↗</a><a href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Documentation ↗</a></p>
+      </div>
+      <div class="tab-panel" id="d-rpm">
+        <p class="cmd-label">Configure the package registry (RHEL / Rocky / Alma):</p>
+        <div class="codeblock">curl -s https://packagecloud.io/install/repositories/varnishplus/60-enterprise/script.rpm.sh | sudo bash</div>
+        <p class="cmd-label">Install Varnish Supervisor:</p>
+        <div class="codeblock">sudo yum install -y varnish-supervisor</div>
+        <p class="cmd-label">Configure the virtual_registry section, then restart:</p>
+        <div class="codeblock">sudo vim /etc/varnish-supervisor/default.yaml<br>sudo systemctl restart varnish-supervisor</div>
+        <p class="tab-ref"><a href="https://packagecloud.io/app/varnishplus/60-enterprise/search?q=supervisor&amp;filter=rpm" target="_blank" rel="noopener">RPM packages on packagecloud ↗</a><a href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Documentation ↗</a></p>
+      </div>
+    </div>
+
+    <div class="step-panel" id="gs3">
+      <h3>Configure and add your license</h3>
+      <p>Define the registries Orca should accelerate, and point Orca at the license file from your trial email to unlock Premium.</p>
+      <div class="codeblock"><span class="c"># config.yaml</span><br>varnish:<br>&nbsp;&nbsp;http:<br>&nbsp;&nbsp;- port: 80<br><span class="g">license:</span><br>&nbsp;&nbsp;<span class="g">file: /app/license.lic</span><br>virtual_registry:<br>&nbsp;&nbsp;registries:<br>&nbsp;&nbsp;- name: dockerhub<br>&nbsp;&nbsp;&nbsp;&nbsp;default: true<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://docker.io<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://mirror.gcr.io<br>&nbsp;&nbsp;- name: npmjs<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://registry.npmjs.org<br>&nbsp;&nbsp;- name: go<br>&nbsp;&nbsp;&nbsp;&nbsp;remotes:<br>&nbsp;&nbsp;&nbsp;&nbsp;- url: https://proxy.golang.org</div>
+      <p style="font-size:13px;margin-top:12px;margin-bottom:0">On Docker, mount the license file into the container. On Kubernetes, load it as a secret and reference it in <span class="mono">values.yaml</span>. On Linux, place it at <span class="mono">/etc/varnish-supervisor/license.lic</span> and add the <span class="mono">license</span> section to <span class="mono">default.yaml</span>. <a href="https://www.varnish-software.com/orca/docs/tutorials/license/" target="_blank" rel="noopener">License setup guide ↗</a></p>
+    </div>
+
+    <div class="step-panel" id="gs4">
+      <h3>Point your clients at Orca</h3>
+      <p>Pull through Orca with the tools you already use, no pipeline changes required. These examples assume <span class="mono">*.localhost</span> resolves to <span class="mono">127.0.0.1</span>; the subdomain tells Orca which registry to proxy.</p>
+      <div class="codeblock"><span class="c"># Docker images</span><br>docker pull docker.localhost/library/ubuntu<br><br><span class="c"># npm packages</span><br>npm install express --registry=http://npmjs.localhost<br><br><span class="c"># Go modules</span><br>GOPROXY=http://go.localhost go mod tidy<br><br><span class="c"># Helm charts (OCI)</span><br>helm pull oci://ghcr.localhost/prometheus-community/charts/prometheus --plain-http</div>
+    </div>
+
+    <div class="step-panel" id="gs5">
+      <h3>Follow a tutorial and go deeper</h3>
+      <p>Step-by-step guides for configuring your clients and getting the most out of Orca.</p>
+      <div class="tut-links">
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/#jfrog-artifactory" target="_blank" rel="noopener">JFrog Artifactory ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/docker-cache/" target="_blank" rel="noopener">Docker cache ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/configure-npm-client/" target="_blank" rel="noopener">Configure the npm client ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/configure-go-client/" target="_blank" rel="noopener">Configure the Go client ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/kubernetes/" target="_blank" rel="noopener">Kubernetes bootstrap cache ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/grafana/" target="_blank" rel="noopener">Grafana observability ↗</a>
+        <a href="https://www.varnish-software.com/orca/docs/tutorials/tls/" target="_blank" rel="noopener">Enable TLS ↗</a>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-ghost" href="https://www.varnish-software.com/orca/docs/tutorials/" target="_blank" rel="noopener">All tutorials</a>
+        <a class="btn btn-ghost" href="https://www.varnish-software.com/orca/docs" target="_blank" rel="noopener">Read the docs</a>
+        <a class="btn btn-ghost" href="https://github.com/varnish/orca" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trial-unlock">
+    <div>
+      <span class="eyebrow" style="color:var(--lime-deep);margin-bottom:10px">Your 30-day trial</span>
+      <h3>Full Premium, then limited mode</h3>
+      <p style="font-size:14.5px;margin:8px 0 0">Your trial unlocks full Orca Premium. After 30 days, Orca keeps running in limited mode with public registry caching, in-memory cache, end-to-end TLS, and OpenTelemetry metrics.</p>
+    </div>
+    <ul class="incl">
+      <li><span class="ck">✓</span> Public and private registry caching, access controls preserved</li>
+      <li><span class="ck">✓</span> Persistent caching across restarts</li>
+      <li><span class="ck">✓</span> OpenTelemetry metrics and tracing</li>
+      <li><span class="ck">✓</span> Programmability for custom cache behavior</li>
+      <li><span class="ck">✓</span> End-to-end TLS and in-memory cache</li>
+      <li><span class="ck">✓</span> Support</li>
+      <li><span class="ck">✓</span> Varnish Artifact Firewall included</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- BUILT FOR -->
+<section id="built-for"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Built for</span>
+    <h2>Built for platform, DevOps, and reliability teams</h2>
+  </div>
+  <div class="cards-4">
+    <div class="bf"><h3>Platform engineering</h3><p>One acceleration layer for artifact access across teams, environments, and CI/CD, without expanding the repository.</p></div>
+    <div class="bf"><h3>DevOps and CI/CD</h3><p>Faster dependency fetches, package restores, container pulls, and Git/GitHub acceleration across every runner.</p></div>
+    <div class="bf"><h3>SRE and reliability</h3><p>Cached artifact access that holds up through origin slowdowns, outages, and migrations.</p></div>
+    <div class="bf"><h3>FinOps and cost optimization</h3><p>Lower egress, backend, and repository license spend by serving repeated traffic from cache instead of scaling the repository tier you pay for.</p></div>
+  </div>
+</div></section>
+
+<!-- SPECIFICATIONS -->
+<section style="background:var(--surface-2)"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Specifications</span>
+    <h2>Ecosystem and deployment support</h2>
+    <p class="lead">Orca supports a broad range of artifact types and sources, and deploys wherever your artifact traffic flows.</p>
+  </div>
+  <div class="spec-block">
+    <div class="spec-row">
+      <h3>Supported artifact types</h3>
+      <p>Docker / OCI images, Helm charts, npm, PyPI, Maven, NuGet, Cargo, Go modules, Ansible, Conan, Debian, RPM, Git, Git LFS, and other HTTP-delivered immutable assets.</p>
+      <div class="pills"><span>Docker / OCI</span><span>Helm</span><span>npm</span><span>PyPI</span><span>Maven</span><span>NuGet</span><span>Cargo</span><span>Go</span><span>Debian</span><span>RPM</span><span>Git / Git LFS</span></div>
+    </div>
+    <div class="spec-row">
+      <h3>Supported sources</h3>
+      <p>JFrog Artifactory, Sonatype Nexus, Cloudsmith, GitHub Packages, GitLab Package Registry, Docker Hub, npm Registry, PyPI, Maven Central, Amazon ECR, Google Artifact Registry, Azure Container Registry, and S3-backed artifact stores.</p>
+    </div>
+    <div class="spec-row">
+      <h3>Deployment</h3>
+      <p>Docker / OCI container, Kubernetes with Helm, Linux DEB and RPM packages. Horizontal scale with no shared state.</p>
+    </div>
+    <div class="spec-row">
+      <h3>Pairs with</h3>
+      <p>Varnish Artifact Firewall, so the same access layer can accelerate delivery and enforce package policy at request time.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- DEVELOPER RESOURCES -->
+<section id="resources"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Developer resources</span>
+    <h2>Go deeper</h2>
+  </div>
+  <div class="res-grid">
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></svg></div><h3>Documentation</h3><p>Architecture, configuration, and operational behavior.</p><a class="lk" href="#">View documentation ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" /><circle cx="12" cy="12" r="10" /></svg></div><h3>Tutorials</h3><p>Step-by-step guides for accelerating Docker, npm, Go, Helm, and more.</p><a class="lk" href="#">View tutorials ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></div><h3>Configuration reference</h3><p>Full reference for registries, remotes, routes, and runtime options.</p><a class="lk" href="#">Open reference ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3" /><circle cx="18" cy="6" r="3" /><circle cx="6" cy="18" r="3" /></svg></div><h3>GitHub</h3><p>Source, sample configuration, and integration examples.</p><a class="lk" href="#">View on GitHub ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M10.23 13.77 5 19" /><path d="M9.5 12H2" /><path d="M10.23 10.23 5 5" /><circle cx="12" cy="12" r="2.5" /></svg></div><h3>Helm chart</h3><p>Deploy and configure Orca on Kubernetes.</p><a class="lk" href="#">View chart ↗</a></div>
+    <div class="res"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div><h3>Observability docs</h3><p>Wire Orca's OpenTelemetry output into your existing pipelines.</p><a class="lk" href="#">View observability docs ↗</a></div>
+  </div>
+  <p class="res-changelog">See every release in the <a href="https://www.varnish-software.com/orca/docs/changelog/" target="_blank" rel="noopener">changelog ↗</a></p>
+</div></section>
+
+<!-- WHERE IT FITS -->
+<section style="background:var(--surface-2)"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Where it fits</span>
+    <h2>Explore related solutions</h2>
+    <p class="lead">Varnish supports broader platform, delivery, and security initiatives across your software supply chain.</p>
+  </div>
+  <div class="fit-links">
+    <a href="#">AI &amp; data acceleration <span>↗</span></a>
+    <a href="https://www.varnish-software.com/products/varnish-artifact-firewall/" target="_blank" rel="noopener">Software supply chain security <span>↗</span></a>
+    <a href="#">Origin and application protection <span>↗</span></a>
+    <a href="#">Egress and cloud cost reduction <span>↗</span></a>
+    <a href="#">Storage cost optimization <span>↗</span></a>
+    <a href="#">Web &amp; API performance <span>↗</span></a>
+  </div>
+</div></section>
+
+<!-- FINAL CTA -->
+<section class="final"><div class="wrap">
+  <h2>Start accelerating your artifact delivery</h2>
+  <p>Get full Orca Premium free for 30 days. Enter your email, get your license key, deploy in minutes, and follow a tutorial to see the acceleration on your own traffic. No pipeline changes, no sales calls. Your trial unlocks Varnish Artifact Firewall too.</p>
+  <div class="btn-row">
+    <a class="btn btn-lime" href="#">Start your free trial</a>
+    <a class="btn btn-ghost" href="#">View tutorials</a>
+    <a class="btn btn-ghost" href="#">Read the docs</a>
+  </div>
+</div></section>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>Contact Us</h4>
+      <p style="font-size:13.5px;margin-bottom:14px">Click below to contact our team</p>
+      <a class="btn btn-lime" href="#" style="display:inline-flex">Contact us</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Support</a><a href="#">Professional Services</a><a href="#">Varnish Managed Services</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Trademark</a><a href="#">Compliance</a><a href="#">Supplier Code of Conduct</a>
+    </div>
+  </div>
+  <div class="legal">®Varnish Software, Wallingatan 12, 111 60 Stockholm, Organization nr. 556805-6203 · Cookie Settings · Press · Branding</div>
+</div></footer>
+
+<script>
+  // generic tab groups
+  document.querySelectorAll('[data-tabs]').forEach(group=>{
+    group.querySelectorAll('[data-t]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const target=btn.getAttribute('data-t');
+        group.querySelectorAll('[data-t]').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        // panels live in the same section
+        const section=group.closest('section');
+        section.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+        const panel=section.querySelector('#'+target);
+        if(panel) panel.classList.add('active');
+      });
+    });
+  });
+
+  // stepper
+  document.querySelectorAll('.stepper').forEach(st=>{
+    const tabs=[...st.querySelectorAll('.step-tab')];
+    const panels=[...st.querySelectorAll('.step-panel')];
+    tabs.forEach(t=>t.addEventListener('click',()=>{
+      const id=t.getAttribute('data-step');
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      panels.forEach(p=>p.classList.toggle('active',p.id===id));
+    }));
+  });
+
+  // section nav active state
+  const navLinks=[...document.querySelectorAll('#secnav a')];
+  const map=navLinks.map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(x=>x.el);
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id='#'+e.target.id;
+        navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')===id));
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  map.forEach(x=>obs.observe(x.el));
+</script>
+</body>
+</html>
